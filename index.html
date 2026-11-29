@@ -4,8 +4,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>desiViralVideos | Watch Videos</title>
+<title>DesiViralVideos | Watch Videos</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#090a0d;--card:#15171d;--red:#ff3155;--muted:#9699a3;--border:#292c34}
@@ -20,7 +21,7 @@ button{cursor:pointer;font:inherit}
 .red{background:var(--red);border-color:var(--red)}
 .hero{padding:90px 7%;background:radial-gradient(ellipse at 85% 50%,#451722,transparent 45%),linear-gradient(120deg,#191b22,#090a0d)}
 .eyebrow{color:var(--red);letter-spacing:3px;font-size:12px;font-weight:bold;margin-bottom:20px}
-.hero h1{font-size:clamp(38px,6vw,65px);line-height:1.1;max-width:750px} 
+.hero h1{font-size:clamp(38px,6vw,65px);line-height:1.1;max-width:750px}
 .hero h1 span{color:var(--red)}
 .hero p{color:var(--muted);line-height:1.8;margin:20px 0 27px;max-width:550px}
 .search{display:flex;gap:10px;max-width:580px}
@@ -53,22 +54,27 @@ button{cursor:pointer;font:inherit}
 .note{font-size:12px;color:#999;line-height:1.7;margin-top:20px}
 footer{padding:35px 5%;border-top:1px solid var(--border);display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;color:#999;font-size:13px}
 footer a{color:#bbb;margin-right:15px;text-decoration:none}
-.modal{display:none;position:fixed;inset:0;background:#000e;z-index:50;align-items:center;justify-content:center;padding:15px}
+.modal{display:none;position:fixed;inset:0;background:#000e;z-index:50;align-items:center;justify-content:center;padding:15px;overflow-y:auto}
 .modal.show{display:flex}
-.modal-box{width:100%;max-width:850px;background:#15171d;border:1px solid #393c45;border-radius:12px;padding:15px}
-.modal video{width:100%;max-height:70vh;background:black}
-.modal-head{display:flex;justify-content:space-between;align-items:center;padding:10px 0}
+.modal-box{width:100%;max-width:500px;background:#15171d;border:1px solid #393c45;border-radius:12px;padding:22px}
+.modal-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:18px}
 .close{background:none;border:0;color:white;font-size:28px}
+.field{width:100%;padding:14px;margin:8px 0 14px;background:#090a0d;color:white;border:1px solid #393c45;border-radius:7px}
+.field:focus{outline:1px solid var(--red)}
+.status{font-size:13px;line-height:1.6;color:#ff9bad;min-height:22px;margin:8px 0}
+.auth-help{font-size:12px;color:#999;line-height:1.6;margin-top:14px}
+.account-text{font-size:12px;color:#aaa;margin-right:10px}
 @media(max-width:950px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){
  header{padding:0 15px}nav{display:none}.logo{font-size:21px}
  .hero{padding:55px 20px}.section{padding:30px 18px}
  .grid{grid-template-columns:1fr}.search{flex-direction:column}
  .premium-box h2{font-size:26px}.price{font-size:42px}
- footer{flex-direction:column}
+ footer{flex-direction:column}.account-text{display:none}
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -79,7 +85,10 @@ footer a{color:#bbb;margin-right:15px;text-decoration:none}
   <a href="#videos">Discover</a>
   <a href="#premium">Premium</a>
  </nav>
- <button class="btn red" onclick="location.href='admin.html'">Admin</button>
+ <div>
+  <span class="account-text" id="accountText"></span>
+  <button class="btn red" id="authButton" onclick="handleAuthButton()">Login</button>
+ </div>
 </header>
 
 <section class="hero">
@@ -88,7 +97,7 @@ footer a{color:#bbb;margin-right:15px;text-decoration:none}
  <p>Discover videos, explore trending content and experience a modern video platform.</p>
  <div class="search">
   <input id="searchInput" type="search" placeholder="Search videos...">
-  <button class="btn red" onclick="searchVideos()">Search</button>
+  <button class="btn red" onclick="renderVideos()">Search</button>
  </div>
 </section>
 
@@ -125,10 +134,10 @@ footer a{color:#bbb;margin-right:15px;text-decoration:none}
    <li>✓ Ad-Free Experience</li>
   </ul>
   <p class="muted">PAY USING UPI</p>
-  <div class="upi">8080650415@airtel</div>
-  <button class="btn red" onclick="payUPI()">Pay ₹199 Now</button>
+  <div class="upi">ashishavhad@slc</div>
+  <button class="btn red" onclick="startPremium()">Continue to Premium</button>
   <button class="btn" onclick="copyUPI()">Copy UPI ID</button>
-  <p class="note">Membership is activated only after payment verification. This is a manual payment demo; no automatic membership activation is connected yet.</p>
+  <p class="note">Payment is manually verified. Premium access is not activated automatically after UPI payment. Contact the administrator with your payment reference.</p>
  </div>
 </section>
 
@@ -145,13 +154,39 @@ footer a{color:#bbb;margin-right:15px;text-decoration:none}
  <p>© 2026 desiViral. All rights reserved.</p>
 </footer>
 
-<div class="modal" id="playerModal" onclick="closeOutside(event)">
+<!-- EMAIL LOGIN MODAL -->
+<div class="modal" id="authModal" onclick="closeAuthOutside(event)">
  <div class="modal-box">
+  <div class="modal-head">
+   <div>
+    <div class="logo">desi<span>Viral</span></div>
+    <p class="muted" style="margin-top:7px">Login or create your account</p>
+   </div>
+   <button class="close" onclick="closeAuth()">×</button>
+  </div>
+
+  <div id="emailPanel">
+   <label>Email address</label>
+   <input class="field" id="emailInput" type="email" placeholder="Enter your email">
+   <label>Password</label>
+   <input class="field" id="passwordInput" type="password" placeholder="Enter password">
+   <button class="btn red" style="width:100%;margin-top:5px" onclick="emailLogin()">Login</button>
+   <button class="btn" style="width:100%;margin-top:10px" onclick="emailSignup()">Create Account</button>
+  </div>
+
+  <div class="status" id="authStatus"></div>
+  <p class="auth-help">By continuing, you agree to use this platform responsibly. You must be legally old enough to access its content in your location.</p>
+ </div>
+</div>
+
+<!-- VIDEO PLAYER -->
+<div class="modal" id="playerModal" onclick="closeOutside(event)">
+ <div class="modal-box" style="max-width:850px">
   <div class="modal-head">
    <h3 id="playerTitle">Video</h3>
    <button class="close" onclick="closePlayer()">×</button>
   </div>
-  <video id="player" controls playsinline></video>
+  <video id="player" controls playsinline style="width:100%;max-height:70vh;background:black"></video>
   <p id="playerDescription" class="muted" style="margin-top:12px"></p>
  </div>
 </div>
@@ -159,10 +194,159 @@ footer a{color:#bbb;margin-right:15px;text-decoration:none}
 <script>
 const SUPABASE_URL="https://jnqdgkcvbfajckjyrqsj.supabase.co";
 const SUPABASE_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpucWRna2N2YmZhamNranlycXNqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3ODQ3MjcsImV4cCI6MjExMTM2MDcyN30.3Bm_MP_mSsNSLUw7xQvsFJqwAHhEuuwB_SQ_pNjAi0E";
+
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 let videos=[];
 let activeCategory="all";
+let currentUser=null;
+
+function setStatus(message){
+ document.getElementById("authStatus").textContent=message;
+}
+
+function openAuth(){
+ setStatus("");
+ document.getElementById("authModal").classList.add("show");
+}
+
+function closeAuth(){
+ document.getElementById("authModal").classList.remove("show");
+}
+
+function closeAuthOutside(event){
+ if(event.target.id==="authModal")closeAuth();
+}
+
+async function emailSignup(){
+ const email=document.getElementById("emailInput").value.trim();
+ const password=document.getElementById("passwordInput").value;
+
+ if(!email||!password){
+  setStatus("Enter your email and password.");
+  return;
+ }
+
+ if(password.length<6){
+  setStatus("Password must contain at least 6 characters.");
+  return;
+ }
+
+ setStatus("Creating your account...");
+
+ const {data,error}=await db.auth.signUp({email,password});
+
+ if(error){
+  setStatus(error.message);
+  return;
+ }
+
+ if(data.session){
+  currentUser=data.user;
+  updateAccountUI();
+  closeAuth();
+  alert("Account created successfully!");
+ }else{
+  setStatus("Account created. Check your email and confirm your account, then log in.");
+ }
+}
+
+async function emailLogin(){
+ const email=document.getElementById("emailInput").value.trim();
+ const password=document.getElementById("passwordInput").value;
+
+ if(!email||!password){
+  setStatus("Enter your email and password.");
+  return;
+ }
+
+ setStatus("Logging in...");
+
+ const {data,error}=await db.auth.signInWithPassword({email,password});
+
+ if(error){
+  setStatus(error.message);
+  return;
+ }
+
+ currentUser=data.user;
+ updateAccountUI();
+ closeAuth();
+ alert("Login successful!");
+}
+
+async function handleAuthButton(){
+ if(currentUser){
+  const {error}=await db.auth.signOut();
+
+  if(error){
+   alert(error.message);
+   return;
+  }
+
+  currentUser=null;
+  updateAccountUI();
+  alert("You have logged out.");
+ }else{
+  openAuth();
+ }
+}
+
+function updateAccountUI(){
+ const button=document.getElementById("authButton");
+ const account=document.getElementById("accountText");
+
+ if(currentUser){
+  button.textContent="Logout";
+  account.textContent=currentUser.email||"Member";
+ }else{
+  button.textContent="Login";
+  account.textContent="";
+ }
+}
+
+async function checkSession(){
+ const {data,error}=await db.auth.getSession();
+
+ if(error){
+  console.error(error);
+  return;
+ }
+
+ currentUser=data.session?.user||null;
+ updateAccountUI();
+}
+
+db.auth.onAuthStateChange((_event,session)=>{
+ currentUser=session?.user||null;
+ updateAccountUI();
+});
+
+async function startPremium(){
+ if(!currentUser){
+  openAuth();
+  setStatus("Please log in or create an account before continuing to Premium.");
+  return;
+ }
+
+ const confirmed=confirm(
+  "Premium costs ₹199 per month. Continue to your UPI app? Payment must be manually verified."
+ );
+
+ if(!confirmed)return;
+
+ window.location.href=
+  "upi://pay?pa=8080650415%40airtel&pn=desiViral&am=199&cu=INR&tn=desiViral%20Premium";
+}
+
+async function copyUPI(){
+ try{
+  await navigator.clipboard.writeText("8080650415@airtel");
+  alert("UPI ID copied!");
+ }catch(error){
+  alert("UPI ID: 8080650415@airtel");
+ }
+}
 
 async function loadVideos(){
  const grid=document.getElementById("videoGrid");
@@ -189,6 +373,7 @@ async function loadVideos(){
 function renderVideos(){
  const grid=document.getElementById("videoGrid");
  grid.replaceChildren();
+
  const query=document.getElementById("searchInput").value.toLowerCase().trim();
 
  const filtered=videos.filter(v=>{
@@ -240,8 +425,6 @@ function filterVideos(category,button){
  renderVideos();
 }
 
-function searchVideos(){renderVideos();}
-
 document.getElementById("searchInput").addEventListener("input",renderVideos);
 
 function openPlayer(video){
@@ -265,17 +448,9 @@ function closeOutside(event){
  if(event.target.id==="playerModal")closePlayer();
 }
 
-function copyUPI(){
- navigator.clipboard.writeText("8080650415@airtel")
- .then(()=>alert("UPI ID copied!"))
- .catch(()=>alert("UPI ID: 8080650415@airtel"));
-}
-
-function payUPI(){
- location.href="upi://pay?pa=8080650415%40airtel&pn=desiViral&am=199&cu=INR&tn=desiViral%20Premium";
-}
-
+checkSession();
 loadVideos();
 </script>
+
 </body>
 </html>
