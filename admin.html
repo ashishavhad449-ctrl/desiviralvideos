@@ -1,0 +1,484 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>desiViral | Admin Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#090a0d;color:#fff;font-family:Arial,sans-serif}
+:root{--red:#ff3155;--panel:#15171d;--border:#292c34}
+.container{max-width:1050px;margin:auto;padding:25px}
+header{display:flex;justify-content:space-between;align-items:center;margin:15px 0 30px}
+.logo{font-size:27px;font-weight:900}
+.logo span{color:var(--red)}
+a{color:#ff7189;text-decoration:none}
+.panel{background:var(--panel);border:1px solid var(--border);padding:25px;border-radius:12px;margin-bottom:22px}
+h2{font-size:21px;margin-bottom:20px}
+label{display:block;font-size:13px;color:#aaa;margin:16px 0 8px}
+input,textarea,select{width:100%;padding:14px;background:#090a0d;color:white;border:1px solid #383b45;border-radius:7px;outline:none}
+textarea{resize:vertical;min-height:90px}
+input:focus,textarea:focus,select:focus{border-color:var(--red)}
+button{background:var(--red);border:0;color:white;padding:13px 20px;border-radius:7px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5;cursor:wait}
+.full{width:100%;margin-top:20px}
+.secondary{background:#292c34}
+.danger{background:#a51d36}
+.status{margin-top:15px;font-size:13px;line-height:1.6;overflow-wrap:anywhere;color:#ffb7c3}
+.hidden{display:none!important}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.stat{background:#101116;border:1px solid var(--border);padding:17px;border-radius:8px}
+.stat strong{display:block;font-size:25px;color:var(--red);margin-top:8px}
+.video{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:15px 0;border-bottom:1px solid var(--border)}
+.video small{display:block;color:#999;margin-top:7px}
+.badge{font-size:11px;color:#ff7189;margin-top:6px;display:block}
+@media(max-width:600px){
+.container{padding:14px}
+.panel{padding:17px}
+.grid{grid-template-columns:1fr}
+.video{align-items:flex-start;flex-direction:column}
+.logo{font-size:22px}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+ <div class="logo">desi<span>Viral</span> ADMIN</div>
+ <a href="index.html">View Website ↗</a>
+</header>
+
+<!-- LOGIN -->
+<div class="panel" id="loginPanel">
+ <h2>Admin Login</h2>
+
+ <label>Admin Email</label>
+ <input id="email" type="email"
+ value="ashishavhad449@gmail.com">
+
+ <label>Password</label>
+ <input id="password" type="password"
+ placeholder="Enter your Supabase password">
+
+ <button class="full" id="loginBtn" onclick="login()">
+ Login to Dashboard
+ </button>
+
+ <div class="status" id="loginStatus"></div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="hidden">
+
+ <div class="panel">
+  <h2>Welcome, Ashish 👋</h2>
+  <p style="color:#999">Your DesiViral control center.</p>
+  <button class="secondary" onclick="logout()" style="margin-top:18px">Logout</button>
+ </div>
+
+ <div class="panel">
+  <h2>Dashboard Overview</h2>
+  <div class="grid">
+   <div class="stat">
+    Total Videos
+    <strong id="totalVideos">0</strong>
+   </div>
+   <div class="stat">
+    Account
+    <strong style="font-size:18px">ADMIN</strong>
+   </div>
+  </div>
+ </div>
+
+ <div class="panel">
+  <h2>Upload New Video</h2>
+
+  <label>Video Title *</label>
+  <input id="title" placeholder="Enter video title">
+
+  <label>Description</label>
+  <textarea id="description" placeholder="Enter description"></textarea>
+
+  <label>Category</label>
+  <select id="category">
+   <option value="trending">Trending</option>
+   <option value="popular">Popular</option>
+   <option value="new">New</option>
+   <option value="creator">Creators</option>
+  </select>
+
+  <label>Video File *</label>
+  <input type="file" id="videoFile"
+  accept="video/mp4,video/webm,video/ogg,video/quicktime">
+
+  <label>Visibility</label>
+  <select id="visibility">
+   <option value="free">Free</option>
+   <option value="premium">Premium</option>
+  </select>
+
+  <p style="color:#999;font-size:12px;margin-top:10px">
+   Maximum 500 MB, subject to Supabase plan and storage limits.
+  </p>
+
+  <button class="full" id="uploadBtn" onclick="uploadVideo()">
+   Upload Video
+  </button>
+
+  <div class="status" id="uploadStatus"></div>
+ </div>
+
+ <div class="panel">
+  <h2>Manage Videos</h2>
+  <div id="videoList">Loading videos...</div>
+ </div>
+
+</div>
+</div>
+
+<script>
+/* SUPABASE CONFIGURATION */
+
+const SUPABASE_URL =
+"https://jnqdgkcvbfajckjyrqsj.supabase.co";
+
+const SUPABASE_KEY =
+"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpucWRna2N2YmZhamNranlycXNqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3ODQ3MjcsImV4cCI6MjExMTM2MDcyN30.3Bm_MP_mSsNSLUw7xQvsFJqwAHhEuuwB_SQ_pNjAi0E";
+
+const ADMIN_EMAIL =
+"ashishavhad449@gmail.com";
+
+const ADMIN_UUID =
+"feeed342-d3bc-4d46-8377-40a61ce558e3";
+
+const db = window.supabase.createClient(
+ SUPABASE_URL,
+ SUPABASE_KEY
+);
+
+
+/* ADMIN VERIFICATION */
+
+async function isAdmin(){
+
+ const {data:{user},error:userError} =
+ await db.auth.getUser();
+
+ if(userError){
+  throw new Error("Authentication: "+userError.message);
+ }
+
+ if(!user){
+  throw new Error("No logged-in user found.");
+ }
+
+ if(user.email?.toLowerCase() !== ADMIN_EMAIL){
+  throw new Error("Wrong account: "+user.email);
+ }
+
+ if(user.id !== ADMIN_UUID){
+  throw new Error("User ID mismatch. Actual ID: "+user.id);
+ }
+
+ const {data,error} = await db
+ .from("admins")
+ .select("user_id,email")
+ .eq("user_id",ADMIN_UUID)
+ .eq("email",ADMIN_EMAIL)
+ .maybeSingle();
+
+ if(error){
+  throw new Error("Admin database check: "+error.message);
+ }
+
+ if(!data){
+  throw new Error("Admin record not found in database.");
+ }
+
+ return true;
+}
+
+
+/* SHOW DASHBOARD */
+
+async function showDashboard(){
+
+ const status=document.getElementById("loginStatus");
+
+ try{
+
+  status.textContent="Verifying admin account...";
+
+  await isAdmin();
+
+  document.getElementById("loginPanel").classList.add("hidden");
+  document.getElementById("dashboard").classList.remove("hidden");
+
+  await loadVideos();
+
+ }catch(error){
+
+  document.getElementById("loginPanel").classList.remove("hidden");
+  document.getElementById("dashboard").classList.add("hidden");
+
+  status.textContent="Verification failed: "+error.message;
+ }
+}
+
+
+/* LOGIN */
+
+async function login(){
+
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ const status=document.getElementById("loginStatus");
+ const btn=document.getElementById("loginBtn");
+
+ if(email.toLowerCase()!==ADMIN_EMAIL){
+  status.textContent="Unauthorized email.";
+  return;
+ }
+
+ if(!password){
+  status.textContent="Enter your password.";
+  return;
+ }
+
+ btn.disabled=true;
+ status.textContent="Signing in...";
+
+ try{
+
+  const {error}=await db.auth.signInWithPassword({
+   email,
+   password
+  });
+
+  if(error)throw error;
+
+  await showDashboard();
+
+ }catch(error){
+
+  status.textContent="Login failed: "+error.message;
+
+ }finally{
+
+  btn.disabled=false;
+ }
+}
+
+
+/* UPLOAD VIDEO */
+
+async function uploadVideo(){
+
+ const status=document.getElementById("uploadStatus");
+ const btn=document.getElementById("uploadBtn");
+
+ btn.disabled=true;
+
+ try{
+
+  await isAdmin();
+
+  const title=document.getElementById("title").value.trim();
+  const description=document.getElementById("description").value.trim();
+  const category=document.getElementById("category").value;
+  const access=document.getElementById("visibility").value;
+  const file=document.getElementById("videoFile").files[0];
+
+  if(!title)throw new Error("Enter video title.");
+  if(!file)throw new Error("Choose a video file.");
+  if(!file.type.startsWith("video/"))throw new Error("Invalid video file.");
+  if(file.size>500*1024*1024)throw new Error("File exceeds 500 MB.");
+
+  status.textContent="Uploading video...";
+
+  const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+  const path=crypto.randomUUID()+"-"+safeName;
+
+  const {error:uploadError}=await db.storage
+   .from("videos")
+   .upload(path,file,{
+    contentType:file.type,
+    upsert:false
+   });
+
+  if(uploadError)throw uploadError;
+
+  const {data:{publicUrl}}=db.storage
+   .from("videos")
+   .getPublicUrl(path);
+
+  const {error:insertError}=await db
+   .from("videos")
+   .insert({
+    title:title,
+    description:description,
+    category:category,
+    access_level:access,
+    storage_path:path,
+    video_url:publicUrl,
+    is_published:true
+   });
+
+  if(insertError){
+
+   await db.storage.from("videos").remove([path]);
+   throw insertError;
+  }
+
+  status.textContent="Video uploaded successfully!";
+
+  document.getElementById("title").value="";
+  document.getElementById("description").value="";
+  document.getElementById("videoFile").value="";
+
+  await loadVideos();
+
+ }catch(error){
+
+  status.textContent="Upload error: "+error.message;
+
+ }finally{
+
+  btn.disabled=false;
+ }
+}
+
+
+/* LOAD VIDEOS */
+
+async function loadVideos(){
+
+ const list=document.getElementById("videoList");
+ list.textContent="Loading...";
+
+ const {data,error}=await db
+ .from("videos")
+ .select("id,title,category,access_level,storage_path,is_published")
+ .order("created_at",{ascending:false});
+
+ if(error){
+  list.textContent="Database error: "+error.message;
+  return;
+ }
+
+ document.getElementById("totalVideos").textContent=data.length;
+
+ list.replaceChildren();
+
+ if(data.length===0){
+  list.textContent="No videos uploaded yet.";
+  return;
+ }
+
+ data.forEach(video=>{
+
+  const item=document.createElement("div");
+  item.className="video";
+
+  const info=document.createElement("div");
+
+  const title=document.createElement("strong");
+  title.textContent=video.title;
+
+  const meta=document.createElement("small");
+  meta.textContent="Category: "+video.category;
+
+  const badge=document.createElement("span");
+  badge.className="badge";
+  badge.textContent=video.access_level.toUpperCase();
+
+  info.append(title,meta,badge);
+
+  const del=document.createElement("button");
+  del.className="danger";
+  del.textContent="Delete";
+
+  del.onclick=()=>deleteVideo(video.id,video.storage_path);
+
+  item.append(info,del);
+  list.append(item);
+ });
+}
+
+
+/* DELETE VIDEO */
+
+async function deleteVideo(id,path){
+
+ try{
+
+  await isAdmin();
+
+  if(!confirm("Delete this video permanently?"))return;
+
+  const {error:deleteError}=await db
+   .from("videos")
+   .delete()
+   .eq("id",id);
+
+  if(deleteError)throw deleteError;
+
+  const {error:storageError}=await db.storage
+   .from("videos")
+   .remove([path]);
+
+  if(storageError){
+   alert("Database record deleted, but storage cleanup failed: "+storageError.message);
+  }else{
+   alert("Video deleted successfully.");
+  }
+
+  await loadVideos();
+
+ }catch(error){
+
+  alert("Delete error: "+error.message);
+ }
+}
+
+
+/* LOGOUT */
+
+async function logout(){
+
+ await db.auth.signOut();
+ location.reload();
+}
+
+
+/* AUTO LOGIN */
+
+async function initialize(){
+
+ try{
+
+  const {data:{session},error}=await db.auth.getSession();
+
+  if(error)throw error;
+
+  if(session){
+   await showDashboard();
+  }
+
+ }catch(error){
+
+  document.getElementById("loginStatus").textContent=
+  "Session error: "+error.message;
+ }
+}
+
+initialize();
+
+</script>
+</body>
+</html>
