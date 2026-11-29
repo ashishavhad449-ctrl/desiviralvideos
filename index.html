@@ -4,8 +4,8 @@
 <meta name="6a97888e-site-verification" content="9dfed2f324c0dc519d88e9440ecef80a">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="DesiViralVideos - Discover entertainment, comedy, music and creator videos.">
-<title>DesiViralVideos | Entertainment</title>
+<meta name="description" content="desiViralVideos - 18+ adult video platform. Adults only.">
+<title>desiViralVideos | 18+ Adult Videos</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -38,7 +38,8 @@ button{cursor:pointer;font:inherit}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .card{background:var(--card);border:1px solid var(--border);border-radius:10px;overflow:hidden;cursor:pointer;transition:.2s}
 .card:hover{transform:translateY(-4px);border-color:#555}
-.thumb{aspect-ratio:16/9;background:linear-gradient(135deg,#39202a,#171920);display:grid;place-items:center;position:relative}
+.thumb{aspect-ratio:16/9;background:linear-gradient(135deg,#39202a,#171920);display:grid;place-items:center;position:relative;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .play{height:50px;width:50px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-size:20px}
 .video-info{padding:15px}
 .video-info h3{font-size:15px;margin-bottom:8px}
@@ -99,7 +100,8 @@ footer a:hover{color:var(--red)}
 .recommend-list{display:flex;flex-direction:column;gap:13px}
 .recommend-item{display:grid;grid-template-columns:115px minmax(0,1fr);gap:11px;align-items:center;background:#191b22;border:1px solid transparent;border-radius:8px;padding:7px;cursor:pointer;text-align:left;color:white}
 .recommend-item:hover{border-color:#555}
-.recommend-thumb{aspect-ratio:16/9;border-radius:6px;background:linear-gradient(135deg,#39202a,#171920);display:grid;place-items:center;color:#fff;font-size:20px}
+.recommend-thumb{aspect-ratio:16/9;border-radius:6px;background:linear-gradient(135deg,#39202a,#171920);display:grid;place-items:center;color:#fff;font-size:20px;overflow:hidden}
+.recommend-thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .recommend-copy strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12px;line-height:1.5}
 .recommend-copy span{display:block;color:var(--muted);font-size:11px;margin-top:6px}
 .watch-related{margin-top:28px}
@@ -157,8 +159,8 @@ footer a:hover{color:var(--red)}
 
 <section class="hero" id="home">
  <div class="eyebrow">DISCOVER SOMETHING NEW</div>
- <h1>Entertainment.<br><span>Without Limits.</span></h1>
- <p>Discover videos, explore trending content and experience a modern entertainment platform.</p>
+ <h1>18+ Adult Videos.<br><span>Explore More.</span></h1>
+ <p>Explore the latest adult video categories. Strictly for adults aged 18 and above.</p>
  <div class="search">
   <input id="searchInput" type="search" placeholder="Search videos...">
   <button class="btn red" onclick="renderVideos()">Search</button>
@@ -168,12 +170,12 @@ footer a:hover{color:var(--red)}
 <section class="section" id="categories">
  <div class="heading"><h2>Explore Categories</h2></div>
  <div class="categories">
-  <button class="category active" onclick="filterVideos('all',this)">All</button>
-  <button class="category" onclick="filterVideos('Comedy',this)">Comedy</button>
-  <button class="category" onclick="filterVideos('Music',this)">Music</button>
-  <button class="category" onclick="filterVideos('Entertainment',this)">Entertainment</button>
-  <button class="category" onclick="filterVideos('Short Films',this)">Short Films</button>
-  <button class="category" onclick="filterVideos('Other',this)">Other</button>
+  <button class="category" onclick="filterVideos('Russian Hot Video',this)">Russian Hot Video</button>
+  <button class="category" onclick="filterVideos('American Hot Video',this)">American Hot Video</button>
+  <button class="category" onclick="filterVideos('Bhabhi Hot Video',this)">Bhabhi Hot Video</button>
+  <button class="category active" onclick="filterVideos('all',this)">All Categories</button>
+  <button class="category" onclick="document.getElementById('premium').scrollIntoView({behavior:'smooth'})">Premium</button>
+  <button class="category" onclick="filterVideos('Couples',this)">Couples</button>
  </div>
 </section>
 
@@ -199,7 +201,7 @@ footer a:hover{color:var(--red)}
    </div>
    <h1 class="watch-title" id="playerTitle">Video title</h1>
    <div class="watch-meta">
-    <span id="playerCategory">Entertainment</span>
+    <span id="playerCategory">Adult Videos</span>
     <span>•</span>
     <span>desiViralVideos</span>
    </div>
@@ -249,7 +251,7 @@ footer a:hover{color:var(--red)}
 
  <section class="policy-section" id="about-us">
   <h2>About Us</h2>
-  <p>DesiViralVideos is an online entertainment and video-discovery platform. We aim to make it easier for visitors to discover and watch entertainment content, including comedy, music, short films and creator videos.</p>
+  <p>desiViralVideos is an 18+ adult video platform. Access is restricted to adults. All uploaded content must feature adults who have freely consented to its creation and distribution.</p>
   <p>The platform may offer free content and an optional paid Premium membership. Premium features, availability and pricing will be shown on the website before a customer makes a purchase.</p>
   <p>We publish content only where we have the necessary rights, permissions or another lawful basis to make it available. We respect intellectual property and applicable content laws.</p>
  </section>
@@ -361,7 +363,7 @@ footer a:hover{color:var(--red)}
 <footer>
  <div>
   <div class="logo">desi<span>Viral</span></div>
-  <p>Modern Entertainment & Video Discovery Platform.</p>
+  <p>18+ Adult Video Platform.</p>
  </div>
  <div>
   <a href="#about-us">About Us</a>
@@ -522,7 +524,7 @@ async function loadVideos(){
  document.getElementById("videoCount").textContent="Loading...";
 
  const {data,error}=await db.from("videos")
-  .select("id,title,description,category,video_url,access_level")
+  .select("id,title,description,category,video_url,thumbnail_url,access_level")
   .eq("is_published",true)
   .eq("access_level","free")
   .order("created_at",{ascending:false});
@@ -563,11 +565,19 @@ function renderVideos(){
   tag.className="tag";
   tag.textContent="FREE VIDEO";
 
-  const play=document.createElement("div");
-  play.className="play";
-  play.textContent="▶";
-
-  thumb.append(tag,play);
+  if(v.thumbnail_url){
+   const image=document.createElement("img");
+   image.src=v.thumbnail_url;
+   image.alt=(v.title||"Video")+" thumbnail";
+   image.loading="lazy";
+   thumb.append(image);
+  }else{
+   const play=document.createElement("div");
+   play.className="play";
+   play.textContent="▶";
+   thumb.append(play);
+  }
+  thumb.append(tag);
 
   const info=document.createElement("div");
   info.className="video-info";
@@ -604,11 +614,18 @@ function makeVideoCard(video){
  const thumb=document.createElement("div");
  thumb.className="thumb";
 
- const play=document.createElement("div");
- play.className="play";
- play.textContent="▶";
-
- thumb.append(play);
+ if(video.thumbnail_url){
+  const image=document.createElement("img");
+  image.src=video.thumbnail_url;
+  image.alt=(video.title||"Video")+" thumbnail";
+  image.loading="lazy";
+  thumb.append(image);
+ }else{
+  const play=document.createElement("div");
+  play.className="play";
+  play.textContent="▶";
+  thumb.append(play);
+ }
 
  const info=document.createElement("div");
  info.className="video-info";
@@ -648,7 +665,15 @@ function renderRecommendations(currentVideo){
 
    const thumb=document.createElement("span");
    thumb.className="recommend-thumb";
-   thumb.textContent="▶";
+   if(v.thumbnail_url){
+    const image=document.createElement("img");
+    image.src=v.thumbnail_url;
+    image.alt=(v.title||"Video")+" thumbnail";
+    image.loading="lazy";
+    thumb.append(image);
+   }else{
+    thumb.textContent="▶";
+   }
 
    const copy=document.createElement("span");
    copy.className="recommend-copy";
@@ -657,7 +682,7 @@ function renderRecommendations(currentVideo){
    title.textContent=v.title||"Untitled video";
 
    const meta=document.createElement("span");
-   meta.textContent=(v.category||"Entertainment")+" · Free";
+   meta.textContent=(v.category||"Adult Videos")+" · Free";
 
    copy.append(title,meta);
    item.append(thumb,copy);
@@ -679,7 +704,12 @@ function renderRecommendations(currentVideo){
  }
 }
 
-function openPlayer(video){
+function openPlayer(video,updateUrl=true){
+ if(updateUrl){
+  const url=new URL(window.location.href);
+  url.searchParams.set("video",video.id);
+  history.pushState({videoId:video.id},"",url);
+ }
  const player=document.getElementById("player");
 
  player.pause();
@@ -688,7 +718,7 @@ function openPlayer(video){
 
  document.getElementById("playerTitle").textContent=video.title||"Video";
  document.getElementById("playerDescription").textContent=video.description||"Enjoy this video on desiViralVideos.";
- document.getElementById("playerCategory").textContent=video.category||"Entertainment";
+ document.getElementById("playerCategory").textContent=video.category||"Adult Videos";
 
  document.getElementById("watchSection").classList.add("active");
  renderRecommendations(video);
@@ -701,7 +731,12 @@ function openPlayer(video){
  player.play().catch(()=>{});
 }
 
-function closePlayer(){
+function closePlayer(updateUrl=true){
+ if(updateUrl){
+  const url=new URL(window.location.href);
+  url.searchParams.delete("video");
+  history.pushState({},"",url);
+ }
  const player=document.getElementById("player");
  player.pause();
  player.removeAttribute("src");
@@ -722,7 +757,23 @@ document.addEventListener("keydown",event=>{
 });
 
 checkSession();
-loadVideos();
+loadVideos().then(()=>{
+ const sharedVideoId=new URLSearchParams(window.location.search).get("video");
+ if(sharedVideoId){
+  const sharedVideo=videos.find(v=>String(v.id)===sharedVideoId);
+  if(sharedVideo)openPlayer(sharedVideo,false);
+ }
+});
+
+window.addEventListener("popstate",()=>{
+ const videoId=new URLSearchParams(window.location.search).get("video");
+ if(videoId){
+  const video=videos.find(v=>String(v.id)===videoId);
+  if(video)openPlayer(video,false);
+ }else{
+  closePlayer(false);
+ }
+});
 </script>
 
 </body>
