@@ -4,15 +4,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DesiViralVideos | Watch Videos</title>
+<meta name="description" content="DesiViralVideos - Discover entertainment, comedy, music and creator videos.">
+<title>DesiViralVideos | Entertainment</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#090a0d;--card:#15171d;--red:#ff3155;--muted:#9699a3;--border:#292c34}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
 body{background:var(--bg);color:#f5f5f7;font-family:Arial,sans-serif}
 header{height:70px;background:#111217;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;z-index:10}
-.logo{font-size:25px;font-weight:900}
+.logo{font-size:25px;font-weight:900;color:white;text-decoration:none}
 .logo span{color:var(--red)}
 nav{display:flex;gap:23px}
 nav a{color:#bbb;text-decoration:none;font-size:14px}
@@ -54,7 +56,8 @@ button{cursor:pointer;font:inherit}
 .upi{font-weight:bold;font-size:20px;margin:14px}
 .note{font-size:12px;color:#999;line-height:1.7;margin-top:20px}
 footer{padding:35px 5%;border-top:1px solid var(--border);display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;color:#999;font-size:13px}
-footer a{color:#bbb;margin-right:15px;text-decoration:none}
+footer a{color:#bbb;margin-right:13px;text-decoration:none;line-height:2}
+footer a:hover{color:var(--red)}
 .modal{display:none;position:fixed;inset:0;background:#000e;z-index:50;align-items:center;justify-content:center;padding:15px;overflow-y:auto}
 .modal.show{display:flex}
 .modal-box{width:100%;max-width:500px;background:#15171d;border:1px solid #393c45;border-radius:12px;padding:22px}
@@ -64,6 +67,21 @@ footer a{color:#bbb;margin-right:15px;text-decoration:none}
 .field:focus{outline:1px solid var(--red)}
 .status{font-size:13px;line-height:1.6;color:#ff9bad;min-height:22px;margin:8px 0}
 .auth-help{font-size:12px;color:#999;line-height:1.6;margin-top:14px}
+.policy-wrap{width:min(1100px,92%);margin:35px auto 65px}
+.policy-nav{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:20px}
+.policy-nav a{padding:9px 13px;background:#171920;border:1px solid var(--border);border-radius:7px;color:#ddd;text-decoration:none;font-size:13px}
+.policy-nav a:hover{background:var(--red)}
+.policy-section{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:26px;margin-bottom:18px;scroll-margin-top:90px}
+.policy-section h2{font-size:23px;margin-bottom:13px}
+.policy-section h3{font-size:16px;margin:20px 0 7px}
+.policy-section p,.policy-section li{font-size:14px;color:#c4c6ce;line-height:1.8}
+.policy-section p{margin:9px 0}
+.policy-section ul{padding-left:22px}
+.policy-section li{margin:6px 0}
+.policy-section a{color:#ff7189}
+.policy-date{font-size:12px;color:var(--muted);margin-bottom:15px}
+.contact-card{background:#111217;border:1px solid var(--border);border-radius:9px;padding:15px;margin-top:12px}
+.policy-notice{border-left:3px solid var(--red);background:#21151b;padding:12px;margin:15px 0;font-size:13px;color:#ddd}
 @media(max-width:950px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){
  header{padding:0 15px}
@@ -76,6 +94,9 @@ footer a{color:#bbb;margin-right:15px;text-decoration:none}
  .premium-box h2{font-size:26px}
  .price{font-size:42px}
  footer{flex-direction:column}
+ .policy-section{padding:19px}
+ .policy-nav{display:grid;grid-template-columns:repeat(2,1fr)}
+ .policy-nav a{text-align:center}
 }
 </style>
 </head>
@@ -83,19 +104,20 @@ footer a{color:#bbb;margin-right:15px;text-decoration:none}
 <body>
 
 <header>
- <div class="logo">desi<span>Viral</span></div>
+ <a class="logo" href="#home">desi<span>Viral</span></a>
  <nav>
-  <a href="#">Home</a>
+  <a href="#home">Home</a>
   <a href="#categories">Categories</a>
   <a href="#videos">Discover</a>
   <a href="#premium">Premium</a>
+  <a href="#about">About</a>
  </nav>
 </header>
 
-<section class="hero">
+<section class="hero" id="home">
  <div class="eyebrow">DISCOVER SOMETHING NEW</div>
  <h1>Entertainment.<br><span>Without Limits.</span></h1>
- <p>Discover videos, explore trending content and experience a modern video platform.</p>
+ <p>Discover videos, explore trending content and experience a modern entertainment platform.</p>
  <div class="search">
   <input id="searchInput" type="search" placeholder="Search videos...">
   <button class="btn red" onclick="renderVideos()">Search</button>
@@ -139,23 +161,184 @@ footer a{color:#bbb;margin-right:15px;text-decoration:none}
   <button class="btn red" onclick="startPremium()">Continue to Premium</button>
   <button class="btn" onclick="copyUPI()">Copy UPI ID</button>
   <p class="note">
-   UPI payment currently requires verification before Premium access is activated.
-   Automatic activation needs a payment gateway and secure server-side payment verification.
+   Payment access is subject to successful payment verification.
+   Membership is not activated merely by opening a UPI app or sharing a payment screenshot.
   </p>
  </div>
 </section>
 
+<!-- POLICIES AND LEGAL PAGES -->
+<div class="policy-wrap">
+ <div class="heading">
+  <h2>Policies & Information</h2>
+ </div>
+
+ <div class="policy-nav">
+  <a href="#about">About Us</a>
+  <a href="#privacy">Privacy Policy</a>
+  <a href="#terms">Terms & Conditions</a>
+  <a href="#refund">Refund Policy</a>
+  <a href="#delivery">Delivery Policy</a>
+  <a href="#contact">Contact Us</a>
+ </div>
+
+ <section class="policy-section" id="about">
+  <h2>About Us</h2>
+  <p>DesiViralVideos is an online entertainment and video-discovery platform. We aim to make it easier for visitors to discover and watch entertainment content, including comedy, music, short films and creator videos.</p>
+  <p>The platform may offer free content and an optional paid Premium membership. Premium features, availability and pricing will be shown on the website before a customer makes a purchase.</p>
+  <p>We publish content only where we have the necessary rights, permissions or another lawful basis to make it available. We respect intellectual property and applicable content laws.</p>
+ </section>
+
+ <section class="policy-section" id="privacy">
+  <h2>Privacy Policy</h2>
+  <div class="policy-date">Last updated: 29 November 2026</div>
+  <p>This Privacy Policy explains how DesiViralVideos ("we", "us" or "our") collects, uses and protects information when you visit or use our website.</p>
+
+  <h3>1. Information We Collect</h3>
+  <ul>
+   <li><b>Account information:</b> Email address and authentication information when you register or sign in.</li>
+   <li><b>Usage information:</b> Pages or features used, interactions, approximate device/browser information and diagnostic logs.</li>
+   <li><b>Support messages:</b> Information you choose to provide when contacting our support team.</li>
+   <li><b>Payment information:</b> Payment status, transaction reference and subscription details provided by our payment provider. We do not intend to store complete card, UPI PIN or banking credentials on our servers.</li>
+  </ul>
+
+  <h3>2. How We Use Information</h3>
+  <ul>
+   <li>To create and manage user accounts.</li>
+   <li>To provide video, website and Premium membership features.</li>
+   <li>To process and verify payments through an authorised payment provider.</li>
+   <li>To respond to support requests and maintain security.</li>
+   <li>To comply with applicable legal obligations.</li>
+  </ul>
+
+  <h3>3. Third-Party Services</h3>
+  <p>We may use third-party service providers for hosting, authentication, database/storage, analytics and payment processing. These providers process information under their own terms and privacy policies. Our platform uses Supabase for certain authentication and database functions and Vercel for website hosting.</p>
+
+  <h3>4. Cookies</h3>
+  <p>Our website or service providers may use essential cookies or similar technologies to maintain sessions, remember settings, improve security and understand site performance. Disabling essential cookies may affect website functionality.</p>
+
+  <h3>5. Sharing and Retention</h3>
+  <p>We do not sell personal information. We may share limited information with service providers who help operate the platform, or where required by law, to protect users, enforce our terms or address security issues. We retain information only as long as reasonably necessary for the purposes described in this policy and applicable legal requirements.</p>
+
+  <h3>6. Security</h3>
+  <p>We use reasonable technical and organisational measures intended to protect information. No internet transmission or storage system can be guaranteed to be completely secure.</p>
+
+  <h3>7. Your Choices</h3>
+  <p>You may contact us to request access to, correction of or deletion of personal information associated with your account, subject to applicable law and legitimate retention requirements. We may need to verify your identity before acting on a request.</p>
+
+  <h3>8. Children's Privacy</h3>
+  <p>The platform is not intended for children under 18. We do not knowingly seek to collect personal information from children. If you believe a child has provided information to us, contact our support team.</p>
+
+  <h3>9. Changes</h3>
+  <p>We may update this policy when our services or legal requirements change. The updated version will be posted on this page with a revised date.</p>
+ </section>
+
+ <section class="policy-section" id="terms">
+  <h2>Terms & Conditions</h2>
+  <div class="policy-date">Last updated: 29 November 2026</div>
+  <p>By accessing or using DesiViralVideos, you agree to these Terms & Conditions. If you do not agree, please do not use the platform.</p>
+
+  <h3>1. Eligibility and Accounts</h3>
+  <p>You must be at least 18 years old to create an account or use paid services. You must provide accurate information, keep your login credentials confidential and notify us if you believe your account has been accessed without permission.</p>
+
+  <h3>2. Acceptable Use</h3>
+  <p>You must not misuse the website, attempt unauthorised access, interfere with its operation, upload malware, infringe intellectual property or privacy rights, or use the service for unlawful activity.</p>
+
+  <h3>3. Content and Intellectual Property</h3>
+  <p>Website design, branding, software and original materials are protected by applicable intellectual property laws. You may view content for personal, non-commercial use only. You must not copy, download, redistribute, publicly display or commercially exploit content unless you have permission or the law allows it.</p>
+  <p>Users or third-party contributors must only submit content they are legally entitled to share. We may restrict or remove content where we reasonably believe it violates law, rights or these terms.</p>
+
+  <h3>4. Free and Premium Services</h3>
+  <p>Some content may be available without charge. Premium membership is an optional paid service currently advertised at ₹199 per month. The applicable price, billing period, features and any taxes will be shown before payment.</p>
+
+  <h3>5. Payments and Membership</h3>
+  <p>Payments are processed through the payment method or provider presented at checkout. A membership becomes active only after payment has been successfully verified and the account has been updated. A payment screen, UPI app launch or screenshot alone does not establish successful payment.</p>
+  <p>Recurring billing will apply only if it is expressly presented, authorised by you and supported by the payment provider. A one-time UPI payment is not permission for automatic recurring debits.</p>
+
+  <h3>6. Suspension and Termination</h3>
+  <p>We may suspend or restrict access where reasonably necessary for security, suspected fraud, unlawful activity, breach of these terms or legal compliance. This does not limit rights available under applicable law.</p>
+
+  <h3>7. Availability</h3>
+  <p>We aim to keep the platform available but do not guarantee uninterrupted access. Maintenance, outages, third-party failures or events beyond our reasonable control may affect availability.</p>
+
+  <h3>8. Disclaimers and Liability</h3>
+  <p>The platform is provided on an "as available" basis. Nothing in these terms excludes liability or consumer rights that cannot legally be excluded or limited.</p>
+
+  <h3>9. Governing Law</h3>
+  <p>These terms are governed by the laws of India. Disputes will be subject to the jurisdiction of competent courts in Maharashtra, subject to applicable consumer protection laws and mandatory legal rights.</p>
+ </section>
+
+ <section class="policy-section" id="refund">
+  <h2>Refund & Cancellation Policy</h2>
+  <div class="policy-date">Last updated: 29 November 2026</div>
+
+  <h3>1. Membership Price</h3>
+  <p>The website currently displays Premium membership at ₹199 per month. The price and billing terms applicable to your order will be shown before you confirm payment.</p>
+
+  <h3>2. Cancellation</h3>
+  <p>If a recurring subscription option is introduced, cancellation instructions will be provided in the account or payment-provider interface. Cancellation will stop future renewals where the provider confirms it. Unless stated otherwise at checkout, cancellation does not automatically refund a period already paid for.</p>
+  <p>If your purchase is a one-time payment rather than a recurring subscription, there is no automatic renewal to cancel.</p>
+
+  <h3>3. Refund Requests</h3>
+  <p>Requests are reviewed individually. You may contact us if you were charged incorrectly, paid more than once for the same order, did not receive purchased access after successful payment, or experienced a material service issue. We will investigate and provide an appropriate remedy or refund where required by law or where the request is approved under this policy.</p>
+
+  <h3>4. Failed, Pending or Duplicate Payments</h3>
+  <p>If money is debited but the order shows pending or failed, please allow the payment provider's normal settlement/reversal period. If the issue remains unresolved, email us with the transaction reference, date, amount and account email. Never send your UPI PIN, OTP, card PIN or password.</p>
+
+  <h3>5. How to Request Help</h3>
+  <p>Email <a href="mailto:desiprimiumsupport@gmail.com">desiprimiumsupport@gmail.com</a> from your registered email address. Include your order or transaction reference and a short description.</p>
+
+  <div class="policy-notice">Nothing in this policy is intended to remove or restrict any refund, cancellation or consumer right available to you under applicable Indian law.</div>
+ </section>
+
+ <section class="policy-section" id="delivery">
+  <h2>Digital Service Delivery Policy</h2>
+  <div class="policy-date">Last updated: 29 November 2026</div>
+  <p>DesiViralVideos provides digital content and online membership access. No physical product is shipped.</p>
+
+  <h3>1. Free Content</h3>
+  <p>Free content is generally available on the website without payment, subject to availability and any account or legal requirements displayed on the site.</p>
+
+  <h3>2. Premium Access</h3>
+  <p>After a Premium payment is successfully confirmed by the payment provider and verified by our system, the Premium entitlement will be applied to the account used for the purchase. Access may require signing out and signing back in or refreshing the account session.</p>
+
+  <h3>3. Delivery Time</h3>
+  <p>Digital access is intended to be provided electronically after successful payment verification. If access is not available after confirmation, contact support with your registered email and transaction reference.</p>
+
+  <h3>4. Access Period</h3>
+  <p>Premium access lasts for the period shown at checkout. If a recurring plan is offered, renewal and expiry details will be displayed before authorisation. We will not promise automatic activation until payment verification is operational.</p>
+
+  <h3>5. Technical Requirements</h3>
+  <p>You need a compatible internet-connected device, browser and valid account to use the service. Data charges from your internet or mobile provider are your responsibility.</p>
+ </section>
+
+ <section class="policy-section" id="contact">
+  <h2>Contact Us</h2>
+  <p>For account, membership, payment, privacy or content-related questions, contact our support team.</p>
+  <div class="contact-card">
+   <p><b>Platform:</b> DesiViralVideos</p>
+   <p><b>Support email:</b> <a href="mailto:desiprimiumsupport@gmail.com">desiprimiumsupport@gmail.com</a></p>
+   <p><b>Correspondence address:</b><br>
+   At/Post Kalyan, Kolshewadi, Near Durga Mata Mandir, Kalyan – 421306, Maharashtra, India.</p>
+  </div>
+  <p>Please include your registered email address and relevant order reference when contacting us. Never share passwords, OTPs, UPI PINs or full payment credentials.</p>
+ </section>
+</div>
+
 <footer>
  <div>
   <div class="logo">desi<span>Viral</span></div>
-  <p>Modern Video Discovery Platform.</p>
+  <p>Modern Entertainment & Video Discovery Platform.</p>
  </div>
- <div>
-  <a href="#">Privacy Policy</a>
-  <a href="#">Terms</a>
-  <a href="mailto:ashishavhad449@gmail.com">Contact</a>
+ <div style="margin-top:12px">
+  <a href="#about">About Us</a>
+  <a href="#privacy">Privacy Policy</a>
+  <a href="#terms">Terms & Conditions</a>
+  <a href="#refund">Refund Policy</a>
+  <a href="#delivery">Delivery Policy</a>
+  <a href="#contact">Contact Us</a>
  </div>
- <p>© 2026 desiViral. All rights reserved.</p>
+ <p style="margin-top:15px">© 2026 DesiViralVideos. All rights reserved.</p>
 </footer>
 
 <!-- ACCOUNT MODAL -->
@@ -169,7 +352,7 @@ footer a{color:#bbb;margin-right:15px;text-decoration:none}
    <button class="close" onclick="closeAuth()">×</button>
   </div>
 
-  <div id="emailPanel">
+  <div>
    <label>Email address</label>
    <input class="field" id="emailInput" type="email" placeholder="Enter your email" autocomplete="email">
 
@@ -181,9 +364,7 @@ footer a{color:#bbb;margin-right:15px;text-decoration:none}
   </div>
 
   <div class="status" id="authStatus"></div>
-  <p class="auth-help">
-   You must be legally old enough to access this platform in your location.
-  </p>
+  <p class="auth-help">You must be legally old enough to access this platform in your location.</p>
  </div>
 </div>
 
@@ -201,11 +382,9 @@ footer a{color:#bbb;margin-right:15px;text-decoration:none}
 
 <script>
 const SUPABASE_URL="https://jnqdgkcvbfajckjyrqsj.supabase.co";
-
-const SUPABASE_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJIUzI1NiIsInJlZiI6ImpucWRna2N2YmZhamNranlycXNqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3ODQ3MjcsImV4cCI6MjExMTM2MDcyN30.3Bm_MP_mSsNSLUw7xQvsFJqwAHhEuuwB_SQ_pNjAi0E";
+const SUPABASE_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpucWRna2N2YmZhamNranlycXNqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3ODQ3MjcsImV4cCI6MjExMTM2MDcyN30.3Bm_MP_mSsNSLUw7xQvsFJqwAHhEuuwB_SQ_pNjAi0E";
 
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-
 let videos=[];
 let activeCategory="all";
 let currentUser=null;
@@ -213,21 +392,18 @@ let currentUser=null;
 function setStatus(message){
  document.getElementById("authStatus").textContent=message;
 }
-
 function openAuth(){
  setStatus("");
  document.getElementById("authModal").classList.add("show");
 }
-
 function closeAuth(){
  document.getElementById("authModal").classList.remove("show");
 }
-
 function closeAuthOutside(event){
  if(event.target.id==="authModal")closeAuth();
 }
 
-/* NEW USER REGISTRATION */
+/* CREATE NEW ACCOUNT */
 async function emailSignup(){
  const email=document.getElementById("emailInput").value.trim();
  const password=document.getElementById("passwordInput").value;
@@ -237,13 +413,11 @@ async function emailSignup(){
   document.getElementById("emailInput").focus();
   return;
  }
-
  if(!password){
   setStatus("Please create a password.");
   document.getElementById("passwordInput").focus();
   return;
  }
-
  if(password.length<6){
   setStatus("Password must contain at least 6 characters.");
   return;
@@ -252,24 +426,18 @@ async function emailSignup(){
  setStatus("Creating your new account...");
 
  try{
-  const {data,error}=await db.auth.signUp({
-   email:email,
-   password:password
-  });
-
+  const {data,error}=await db.auth.signUp({email,password});
   if(error){
    setStatus("Registration failed: "+error.message);
    return;
   }
-
   if(data.session){
    currentUser=data.user;
    closeAuth();
    alert("Your account has been created successfully!");
   }else{
-   setStatus("Account created! Please check your email and click the confirmation link. Then return here and log in.");
+   setStatus("Account created! Check your email and click the confirmation link. Then return here and log in.");
   }
-
  }catch(error){
   console.error(error);
   setStatus("Something went wrong. Please try again.");
@@ -289,20 +457,14 @@ async function emailLogin(){
  setStatus("Logging in...");
 
  try{
-  const {data,error}=await db.auth.signInWithPassword({
-   email:email,
-   password:password
-  });
-
+  const {data,error}=await db.auth.signInWithPassword({email,password});
   if(error){
    setStatus("Login failed: "+error.message);
    return;
   }
-
   currentUser=data.user;
   closeAuth();
   alert("Login successful!");
-
  }catch(error){
   console.error(error);
   setStatus("Something went wrong. Please try again.");
@@ -311,20 +473,17 @@ async function emailLogin(){
 
 async function checkSession(){
  const {data,error}=await db.auth.getSession();
-
  if(error){
   console.error(error);
   return;
  }
-
  currentUser=data.session?.user||null;
 }
-
 db.auth.onAuthStateChange((_event,session)=>{
  currentUser=session?.user||null;
 });
 
-/* PREMIUM PAYMENT */
+/* UPI PAYMENT - PAYMENT VERIFICATION IS NOT AUTOMATED YET */
 async function startPremium(){
  if(!currentUser){
   openAuth();
@@ -335,7 +494,6 @@ async function startPremium(){
  const confirmed=confirm(
   "Premium costs ₹199 per month. Continue to your UPI app? Payment must be verified before Premium activation."
  );
-
  if(!confirmed)return;
 
  window.location.href=
@@ -351,7 +509,7 @@ async function copyUPI(){
  }
 }
 
-/* LOAD FREE VIDEOS */
+/* LOAD PUBLIC FREE VIDEOS */
 async function loadVideos(){
  const grid=document.getElementById("videoGrid");
  grid.innerHTML="";
