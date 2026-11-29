@@ -83,7 +83,7 @@ footer a:hover{color:var(--red)}
 .contact-card{background:#111217;border:1px solid var(--border);border-radius:9px;padding:15px;margin-top:12px}
 .policy-notice{border-left:3px solid var(--red);background:#21151b;padding:12px;margin:15px 0;font-size:13px;color:#ddd}
 
-/* OTT VIDEO PLAYER */
+/* VIDEO PLAYER */
 .watch-section{display:none;width:min(1500px,94%);margin:28px auto 45px}
 .watch-section.active{display:block}
 .watch-topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
@@ -141,10 +141,39 @@ footer a:hover{color:var(--red)}
  .recommend-list{grid-template-columns:1fr 1fr}
  .watch-related-grid{grid-template-columns:1fr 1fr}
 }
+
+/* 18+ WARNING SCREEN */
+.age-gate{position:fixed;inset:0;z-index:99999;background:rgba(5,6,9,.98);display:flex;align-items:center;justify-content:center;padding:20px}
+.age-gate-card{width:min(480px,100%);background:#15171d;border:1px solid #393c45;border-radius:16px;padding:30px;text-align:center;box-shadow:0 20px 80px #000b}
+.age-gate-mark{font-size:38px;font-weight:900;color:var(--red);margin-bottom:12px}
+.age-gate-card h1{font-size:27px;margin-bottom:12px}
+.age-gate-card p{font-size:14px;line-height:1.7;color:#b8bac2;margin:10px 0}
+.age-gate-actions{display:flex;gap:10px;margin-top:8px}
+.age-gate-actions button{flex:1}
+body.age-locked{overflow:hidden}
+@media(max-width:480px){
+ .age-gate-card{padding:23px}
+ .age-gate-actions{flex-direction:column}
+}
 </style>
 </head>
 
-<body>
+<body class="age-locked">
+
+<!-- 18+ WARNING -->
+<div class="age-gate" id="ageGate" role="dialog" aria-modal="true" aria-labelledby="ageGateTitle">
+ <div class="age-gate-card">
+  <div class="age-gate-mark">18+</div>
+  <h1 id="ageGateTitle">Adults Only — 18+</h1>
+  <p>This website contains adult content intended only for adults aged 18 or older.</p>
+  <p>By selecting <strong>Enter</strong>, you confirm that you are at least 18 years old and legally permitted to view this content in your location.</p>
+  <div class="age-gate-actions">
+   <button class="btn red" type="button" onclick="confirmAdultEntry()">I am 18 or older — Enter</button>
+   <button class="btn" type="button" onclick="rejectAdultEntry()">I am under 18 — Exit</button>
+  </div>
+  <p style="font-size:11px;color:#858892;margin-top:18px">Please leave this website if you are under 18.</p>
+ </div>
+</div>
 
 <header>
  <a class="logo" href="#home">desi<span>Viral</span></a>
@@ -188,7 +217,7 @@ footer a:hover{color:var(--red)}
  <div class="empty" id="empty">No videos found.</div>
 </section>
 
-<!-- OTT WATCH PAGE -->
+<!-- VIDEO PLAYER -->
 <section class="watch-section" id="watchSection">
  <div class="watch-topbar">
   <h2>Now Playing</h2>
@@ -399,7 +428,7 @@ footer a:hover{color:var(--red)}
 
 <script>
 const SUPABASE_URL="https://jnqdgkcvbfajckjyrqsj.supabase.co";
-const SUPABASE_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpucWRna2N2YmZhamNranlycXNqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3ODQ3MjcsImV4cCI6MjExMTM2MDcyN30.3Bm_MP_mSsNSLUw7xQvsFJqwAHhEuuwB_SQ_pNjAi0E";
+const SUPABASE_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpucWRna2N2YmZhamNranlycXNqIiwiaWF0IjoxNzk1Nzg0NzI3LCJleHAiOjIxMTEzNjA3Mjd9.3Bm_MP_mSsNSLUw7xQvsFJqwAHhEuuwB_SQ_pNjAi0E";
 
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 let videos=[];
@@ -710,8 +739,8 @@ function openPlayer(video,updateUrl=true){
   url.searchParams.set("video",video.id);
   history.pushState({videoId:video.id},"",url);
  }
- const player=document.getElementById("player");
 
+ const player=document.getElementById("player");
  player.pause();
  player.src=video.video_url||"";
  player.load();
@@ -737,6 +766,7 @@ function closePlayer(updateUrl=true){
   url.searchParams.delete("video");
   history.pushState({},"",url);
  }
+
  const player=document.getElementById("player");
  player.pause();
  player.removeAttribute("src");
@@ -756,17 +786,60 @@ document.addEventListener("keydown",event=>{
  }
 });
 
-checkSession();
-loadVideos().then(()=>{
- const sharedVideoId=new URLSearchParams(window.location.search).get("video");
- if(sharedVideoId){
-  const sharedVideo=videos.find(v=>String(v.id)===sharedVideoId);
-  if(sharedVideo)openPlayer(sharedVideo,false);
+function startWebsiteAfterAgeGate(){
+ document.body.classList.remove("age-locked");
+ document.getElementById("ageGate").style.display="none";
+
+ checkSession();
+
+ loadVideos().then(()=>{
+  const sharedVideoId=new URLSearchParams(window.location.search).get("video");
+  if(sharedVideoId){
+   const sharedVideo=videos.find(v=>String(v.id)===sharedVideoId);
+   if(sharedVideo)openPlayer(sharedVideo,false);
+  }
+ });
+}
+
+function confirmAdultEntry(){
+ try{
+  sessionStorage.setItem("desiviral_age_confirmed","yes");
+ }catch(e){}
+ startWebsiteAfterAgeGate();
+}
+
+function rejectAdultEntry(){
+ const title=document.getElementById("ageGateTitle");
+ title.textContent="Access Restricted";
+
+ const card=document.querySelector(".age-gate-card");
+ const messages=card.querySelectorAll("p");
+
+ if(messages[0]){
+  messages[0].textContent="You must be at least 18 years old to access this website.";
  }
-});
+ if(messages[1]){
+  messages[1].textContent="Please close this tab and do not continue.";
+ }
+
+ card.querySelector(".age-gate-actions").style.display="none";
+}
+
+(function initializeAgeGate(){
+ let accepted=false;
+
+ try{
+  accepted=sessionStorage.getItem("desiviral_age_confirmed")==="yes";
+ }catch(e){}
+
+ if(accepted){
+  startWebsiteAfterAgeGate();
+ }
+})();
 
 window.addEventListener("popstate",()=>{
  const videoId=new URLSearchParams(window.location.search).get("video");
+
  if(videoId){
   const video=videos.find(v=>String(v.id)===videoId);
   if(video)openPlayer(video,false);
