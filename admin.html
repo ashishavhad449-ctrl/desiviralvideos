@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -35,12 +34,16 @@ button:disabled{opacity:.5;cursor:wait}
 .video{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:15px 0;border-bottom:1px solid var(--border)}
 .video small{display:block;color:#999;margin-top:7px}
 .badge{font-size:11px;color:#ff7189;margin-top:6px;display:block}
+.thumb-preview{display:none;max-width:260px;max-height:150px;object-fit:cover;border:1px solid var(--border);border-radius:8px;margin-top:10px}
+.video-thumb{width:120px;aspect-ratio:16/9;object-fit:cover;border-radius:7px;background:#222;display:block;margin-bottom:8px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.actions button{padding:9px 12px}
 @media(max-width:600px){
-.container{padding:14px}
-.panel{padding:17px}
-.grid{grid-template-columns:1fr}
-.video{align-items:flex-start;flex-direction:column}
-.logo{font-size:22px}
+ .container{padding:14px}
+ .panel{padding:17px}
+ .grid{grid-template-columns:1fr}
+ .video{align-items:flex-start;flex-direction:column}
+ .logo{font-size:22px}
 }
 </style>
 </head>
@@ -53,26 +56,19 @@ button:disabled{opacity:.5;cursor:wait}
  <a href="index.html">View Website ↗</a>
 </header>
 
-<!-- LOGIN -->
 <div class="panel" id="loginPanel">
  <h2>Admin Login</h2>
 
  <label>Admin Email</label>
- <input id="email" type="email"
- value="ashishavhad449@gmail.com">
+ <input id="email" type="email" value="ashishavhad449@gmail.com">
 
  <label>Password</label>
- <input id="password" type="password"
- placeholder="Enter your Supabase password">
+ <input id="password" type="password" placeholder="Enter your Supabase password">
 
- <button class="full" id="loginBtn" onclick="login()">
- Login to Dashboard
- </button>
-
+ <button class="full" id="loginBtn" onclick="login()">Login to Dashboard</button>
  <div class="status" id="loginStatus"></div>
 </div>
 
-<!-- DASHBOARD -->
 <div id="dashboard" class="hidden">
 
  <div class="panel">
@@ -113,8 +109,12 @@ button:disabled{opacity:.5;cursor:wait}
   </select>
 
   <label>Video File *</label>
-  <input type="file" id="videoFile"
-  accept="video/mp4,video/webm,video/ogg,video/quicktime">
+  <input type="file" id="videoFile" accept="video/mp4,video/webm,video/ogg,video/quicktime">
+
+  <label>Separate Thumbnail Image *</label>
+  <input type="file" id="thumbnailFile" accept="image/jpeg,image/png,image/webp">
+  <img id="thumbnailPreview" class="thumb-preview" alt="Thumbnail preview">
+  <p style="color:#999;font-size:12px;margin-top:8px">JPG, PNG or WEBP. No logo or watermark will be added.</p>
 
   <label>Visibility</label>
   <select id="visibility">
@@ -126,10 +126,7 @@ button:disabled{opacity:.5;cursor:wait}
    Maximum 500 MB, subject to Supabase plan and storage limits.
   </p>
 
-  <button class="full" id="uploadBtn" onclick="uploadVideo()">
-   Upload Video
-  </button>
-
+  <button class="full" id="uploadBtn" onclick="uploadVideo()">Upload Video</button>
   <div class="status" id="uploadStatus"></div>
  </div>
 
@@ -142,99 +139,53 @@ button:disabled{opacity:.5;cursor:wait}
 </div>
 
 <script>
-/* SUPABASE CONFIGURATION */
+const SUPABASE_URL="https://jnqdgkcvbfajckjyrqsj.supabase.co";
+const SUPABASE_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpucWRna2N2YmZhamNranlycXNqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3ODQ3MjcsImV4cCI6MjExMTM2MDcyN30.3Bm_MP_mSsNSLUw7xQvsFJqwAHhEuuwB_SQ_pNjAi0E";
 
-const SUPABASE_URL =
-"https://jnqdgkcvbfajckjyrqsj.supabase.co";
+const ADMIN_EMAIL="ashishavhad449@gmail.com";
+const ADMIN_UUID="feeed342-d3bc-4d46-8377-40a61ce558e3";
 
-const SUPABASE_KEY =
-"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpucWRna2N2YmZhamNranlycXNqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3ODQ3MjcsImV4cCI6MjExMTM2MDcyN30.3Bm_MP_mSsNSLUw7xQvsFJqwAHhEuuwB_SQ_pNjAi0E";
-
-const ADMIN_EMAIL =
-"ashishavhad449@gmail.com";
-
-const ADMIN_UUID =
-"feeed342-d3bc-4d46-8377-40a61ce558e3";
-
-const db = window.supabase.createClient(
- SUPABASE_URL,
- SUPABASE_KEY
-);
-
-
-/* ADMIN VERIFICATION */
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 async function isAdmin(){
+ const {data:{user},error:userError}=await db.auth.getUser();
 
- const {data:{user},error:userError} =
- await db.auth.getUser();
+ if(userError)throw new Error("Authentication: "+userError.message);
+ if(!user)throw new Error("No logged-in user found.");
+ if(user.email?.toLowerCase()!==ADMIN_EMAIL)throw new Error("Wrong account: "+user.email);
+ if(user.id!==ADMIN_UUID)throw new Error("User ID mismatch. Actual ID: "+user.id);
 
- if(userError){
-  throw new Error("Authentication: "+userError.message);
- }
+ const {data,error}=await db.from("admins")
+  .select("user_id,email")
+  .eq("user_id",ADMIN_UUID)
+  .eq("email",ADMIN_EMAIL)
+  .maybeSingle();
 
- if(!user){
-  throw new Error("No logged-in user found.");
- }
-
- if(user.email?.toLowerCase() !== ADMIN_EMAIL){
-  throw new Error("Wrong account: "+user.email);
- }
-
- if(user.id !== ADMIN_UUID){
-  throw new Error("User ID mismatch. Actual ID: "+user.id);
- }
-
- const {data,error} = await db
- .from("admins")
- .select("user_id,email")
- .eq("user_id",ADMIN_UUID)
- .eq("email",ADMIN_EMAIL)
- .maybeSingle();
-
- if(error){
-  throw new Error("Admin database check: "+error.message);
- }
-
- if(!data){
-  throw new Error("Admin record not found in database.");
- }
+ if(error)throw new Error("Admin database check: "+error.message);
+ if(!data)throw new Error("Admin record not found in database.");
 
  return true;
 }
 
-
-/* SHOW DASHBOARD */
-
 async function showDashboard(){
-
  const status=document.getElementById("loginStatus");
 
  try{
-
   status.textContent="Verifying admin account...";
-
   await isAdmin();
 
   document.getElementById("loginPanel").classList.add("hidden");
   document.getElementById("dashboard").classList.remove("hidden");
 
   await loadVideos();
-
  }catch(error){
-
   document.getElementById("loginPanel").classList.remove("hidden");
   document.getElementById("dashboard").classList.add("hidden");
-
   status.textContent="Verification failed: "+error.message;
  }
 }
 
-
-/* LOGIN */
-
 async function login(){
-
  const email=document.getElementById("email").value.trim();
  const password=document.getElementById("password").value;
  const status=document.getElementById("loginStatus");
@@ -244,7 +195,6 @@ async function login(){
   status.textContent="Unauthorized email.";
   return;
  }
-
  if(!password){
   status.textContent="Enter your password.";
   return;
@@ -254,38 +204,26 @@ async function login(){
  status.textContent="Signing in...";
 
  try{
-
-  const {error}=await db.auth.signInWithPassword({
-   email,
-   password
-  });
-
+  const {error}=await db.auth.signInWithPassword({email,password});
   if(error)throw error;
-
   await showDashboard();
-
  }catch(error){
-
   status.textContent="Login failed: "+error.message;
-
  }finally{
-
   btn.disabled=false;
  }
 }
 
-
-/* UPLOAD VIDEO */
-
+/* UPLOAD VIDEO + SEPARATE THUMBNAIL */
 async function uploadVideo(){
-
  const status=document.getElementById("uploadStatus");
  const btn=document.getElementById("uploadBtn");
-
  btn.disabled=true;
 
- try{
+ let uploadedVideoPath=null;
+ let uploadedThumbPath=null;
 
+ try{
   await isAdmin();
 
   const title=document.getElementById("title").value.trim();
@@ -293,78 +231,108 @@ async function uploadVideo(){
   const category=document.getElementById("category").value;
   const access=document.getElementById("visibility").value;
   const file=document.getElementById("videoFile").files[0];
+  const thumbFile=document.getElementById("thumbnailFile").files[0];
 
   if(!title)throw new Error("Enter video title.");
   if(!file)throw new Error("Choose a video file.");
   if(!file.type.startsWith("video/"))throw new Error("Invalid video file.");
-  if(file.size>500*1024*1024)throw new Error("File exceeds 500 MB.");
+  if(file.size>500*1024*1024)throw new Error("Video exceeds 500 MB.");
+
+  if(!thumbFile)throw new Error("Choose a separate thumbnail image.");
+  if(!["image/jpeg","image/png","image/webp"].includes(thumbFile.type)){
+   throw new Error("Thumbnail must be JPG, PNG or WEBP.");
+  }
+  if(thumbFile.size>5*1024*1024)throw new Error("Thumbnail must be 5 MB or smaller.");
 
   status.textContent="Uploading video...";
 
   const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-  const path=crypto.randomUUID()+"-"+safeName;
+  uploadedVideoPath=crypto.randomUUID()+"-"+safeName;
 
-  const {error:uploadError}=await db.storage
-   .from("videos")
-   .upload(path,file,{
-    contentType:file.type,
-    upsert:false
-   });
+  const {error:videoUploadError}=await db.storage.from("videos").upload(
+   uploadedVideoPath,file,{contentType:file.type,upsert:false}
+  );
+  if(videoUploadError)throw videoUploadError;
 
-  if(uploadError)throw uploadError;
+  status.textContent="Uploading thumbnail...";
 
-  const {data:{publicUrl}}=db.storage
-   .from("videos")
-   .getPublicUrl(path);
+  const thumbExt=thumbFile.name.split(".").pop().toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg";
+  uploadedThumbPath=crypto.randomUUID()+"."+thumbExt;
 
-  const {error:insertError}=await db
-   .from("videos")
-   .insert({
-    title:title,
-    description:description,
-    category:category,
-    access_level:access,
-    storage_path:path,
-    video_url:publicUrl,
-    is_published:true
-   });
+  const {error:thumbUploadError}=await db.storage.from("thumbnails").upload(
+   uploadedThumbPath,thumbFile,{contentType:thumbFile.type,upsert:false}
+  );
+  if(thumbUploadError)throw new Error("Thumbnail upload failed: "+thumbUploadError.message);
 
-  if(insertError){
+  const {data:{publicUrl:videoUrl}}=db.storage.from("videos").getPublicUrl(uploadedVideoPath);
+  const {data:{publicUrl:thumbnailUrl}}=db.storage.from("thumbnails").getPublicUrl(uploadedThumbPath);
 
-   await db.storage.from("videos").remove([path]);
-   throw insertError;
-  }
+  status.textContent="Saving video details...";
 
-  status.textContent="Video uploaded successfully!";
+  const {error:insertError}=await db.from("videos").insert({
+   title,
+   description,
+   category,
+   access_level:access,
+   storage_path:uploadedVideoPath,
+   video_url:videoUrl,
+   thumbnail_path:uploadedThumbPath,
+   thumbnail_url:thumbnailUrl,
+   is_published:true
+  });
+
+  if(insertError)throw insertError;
+
+  status.textContent="Video and thumbnail uploaded successfully!";
 
   document.getElementById("title").value="";
   document.getElementById("description").value="";
   document.getElementById("videoFile").value="";
+  document.getElementById("thumbnailFile").value="";
+  document.getElementById("thumbnailPreview").style.display="none";
 
   await loadVideos();
 
  }catch(error){
+  if(uploadedVideoPath)await db.storage.from("videos").remove([uploadedVideoPath]);
+  if(uploadedThumbPath)await db.storage.from("thumbnails").remove([uploadedThumbPath]);
 
   status.textContent="Upload error: "+error.message;
-
  }finally{
-
   btn.disabled=false;
  }
 }
 
+/* THUMBNAIL PREVIEW */
+document.getElementById("thumbnailFile").addEventListener("change",event=>{
+ const file=event.target.files[0];
+ const preview=document.getElementById("thumbnailPreview");
+
+ if(!file){
+  preview.style.display="none";
+  preview.removeAttribute("src");
+  return;
+ }
+
+ if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
+  alert("Please choose a JPG, PNG or WEBP image.");
+  event.target.value="";
+  preview.style.display="none";
+  return;
+ }
+
+ preview.src=URL.createObjectURL(file);
+ preview.style.display="block";
+});
 
 /* LOAD VIDEOS */
-
 async function loadVideos(){
-
  const list=document.getElementById("videoList");
  list.textContent="Loading...";
 
- const {data,error}=await db
- .from("videos")
- .select("id,title,category,access_level,storage_path,is_published")
- .order("created_at",{ascending:false});
+ const {data,error}=await db.from("videos")
+  .select("id,title,category,access_level,storage_path,thumbnail_path,thumbnail_url,is_published")
+  .order("created_at",{ascending:false});
 
  if(error){
   list.textContent="Database error: "+error.message;
@@ -372,7 +340,6 @@ async function loadVideos(){
  }
 
  document.getElementById("totalVideos").textContent=data.length;
-
  list.replaceChildren();
 
  if(data.length===0){
@@ -381,11 +348,18 @@ async function loadVideos(){
  }
 
  data.forEach(video=>{
-
   const item=document.createElement("div");
   item.className="video";
 
   const info=document.createElement("div");
+
+  if(video.thumbnail_url){
+   const image=document.createElement("img");
+   image.className="video-thumb";
+   image.src=video.thumbnail_url;
+   image.alt=video.title+" thumbnail";
+   info.append(image);
+  }
 
   const title=document.createElement("strong");
   title.textContent=video.title;
@@ -399,86 +373,86 @@ async function loadVideos(){
 
   info.append(title,meta,badge);
 
+  const actions=document.createElement("div");
+  actions.className="actions";
+
+  const share=document.createElement("button");
+  share.className="secondary";
+  share.textContent="Copy Share Link";
+  share.onclick=()=>copyShareLink(video.id);
+
   const del=document.createElement("button");
   del.className="danger";
   del.textContent="Delete";
+  del.onclick=()=>deleteVideo(video.id,video.storage_path,video.thumbnail_path);
 
-  del.onclick=()=>deleteVideo(video.id,video.storage_path);
-
-  item.append(info,del);
+  actions.append(share,del);
+  item.append(info,actions);
   list.append(item);
  });
 }
 
-
-/* DELETE VIDEO */
-
-async function deleteVideo(id,path){
+/* COPY SHAREABLE VIDEO LINK */
+async function copyShareLink(videoId){
+ const url=new URL("/",window.location.origin);
+ url.searchParams.set("video",videoId);
 
  try{
+  await navigator.clipboard.writeText(url.toString());
+  alert("Video share link copied!\n"+url.toString());
+ }catch(error){
+  prompt("Copy this video link:",url.toString());
+ }
+}
 
+/* DELETE VIDEO */
+async function deleteVideo(id,path,thumbnailPath){
+ try{
   await isAdmin();
 
   if(!confirm("Delete this video permanently?"))return;
 
-  const {error:deleteError}=await db
-   .from("videos")
-   .delete()
-   .eq("id",id);
-
+  const {error:deleteError}=await db.from("videos").delete().eq("id",id);
   if(deleteError)throw deleteError;
 
-  const {error:storageError}=await db.storage
-   .from("videos")
-   .remove([path]);
+  const {error:storageError}=await db.storage.from("videos").remove([path]);
 
-  if(storageError){
-   alert("Database record deleted, but storage cleanup failed: "+storageError.message);
+  let thumbnailError=null;
+  if(thumbnailPath){
+   const result=await db.storage.from("thumbnails").remove([thumbnailPath]);
+   thumbnailError=result.error;
+  }
+
+  if(storageError||thumbnailError){
+   alert("Video record deleted. Storage cleanup issue: "+(storageError?.message||thumbnailError?.message));
   }else{
-   alert("Video deleted successfully.");
+   alert("Video and thumbnail deleted successfully.");
   }
 
   await loadVideos();
-
  }catch(error){
-
   alert("Delete error: "+error.message);
  }
 }
 
-
 /* LOGOUT */
-
 async function logout(){
-
  await db.auth.signOut();
  location.reload();
 }
 
-
 /* AUTO LOGIN */
-
 async function initialize(){
-
  try{
-
   const {data:{session},error}=await db.auth.getSession();
-
   if(error)throw error;
-
-  if(session){
-   await showDashboard();
-  }
-
+  if(session)await showDashboard();
  }catch(error){
-
-  document.getElementById("loginStatus").textContent=
-  "Session error: "+error.message;
+  document.getElementById("loginStatus").textContent="Session error: "+error.message;
  }
 }
 
 initialize();
-
 </script>
 </body>
 </html>
