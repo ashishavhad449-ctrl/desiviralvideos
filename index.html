@@ -12,7 +12,8 @@
 :root{--bg:#090a0d;--card:#15171d;--red:#ff3155;--muted:#9699a3;--border:#292c34}
 body{background:var(--bg);color:#f5f5f7;font-family:Arial,sans-serif}
 header{height:70px;background:#111217;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;z-index:10}
-.logo{font-size:25px;font-weight:900}.logo span{color:var(--red)}
+.logo{font-size:25px;font-weight:900}
+.logo span{color:var(--red)}
 nav{display:flex;gap:23px}
 nav a{color:#bbb;text-decoration:none;font-size:14px}
 nav a:hover{color:var(--red)}
@@ -63,14 +64,18 @@ footer a{color:#bbb;margin-right:15px;text-decoration:none}
 .field:focus{outline:1px solid var(--red)}
 .status{font-size:13px;line-height:1.6;color:#ff9bad;min-height:22px;margin:8px 0}
 .auth-help{font-size:12px;color:#999;line-height:1.6;margin-top:14px}
-.account-text{font-size:12px;color:#aaa;margin-right:10px}
 @media(max-width:950px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){
- header{padding:0 15px}nav{display:none}.logo{font-size:21px}
- .hero{padding:55px 20px}.section{padding:30px 18px}
- .grid{grid-template-columns:1fr}.search{flex-direction:column}
- .premium-box h2{font-size:26px}.price{font-size:42px}
- footer{flex-direction:column}.account-text{display:none}
+ header{padding:0 15px}
+ nav{display:none}
+ .logo{font-size:21px}
+ .hero{padding:55px 20px}
+ .section{padding:30px 18px}
+ .grid{grid-template-columns:1fr}
+ .search{flex-direction:column}
+ .premium-box h2{font-size:26px}
+ .price{font-size:42px}
+ footer{flex-direction:column}
 }
 </style>
 </head>
@@ -85,10 +90,6 @@ footer a{color:#bbb;margin-right:15px;text-decoration:none}
   <a href="#videos">Discover</a>
   <a href="#premium">Premium</a>
  </nav>
- <div>
-  <span class="account-text" id="accountText"></span>
-  <button class="btn red" id="authButton" onclick="handleAuthButton()">Login</button>
- </div>
 </header>
 
 <section class="hero">
@@ -137,7 +138,10 @@ footer a{color:#bbb;margin-right:15px;text-decoration:none}
   <div class="upi">ashishavhad@slc</div>
   <button class="btn red" onclick="startPremium()">Continue to Premium</button>
   <button class="btn" onclick="copyUPI()">Copy UPI ID</button>
-  <p class="note">Payment is manually verified. Premium access is not activated automatically after UPI payment. Contact the administrator with your payment reference.</p>
+  <p class="note">
+   UPI payment currently requires verification before Premium access is activated.
+   Automatic activation needs a payment gateway and secure server-side payment verification.
+  </p>
  </div>
 </section>
 
@@ -154,7 +158,7 @@ footer a{color:#bbb;margin-right:15px;text-decoration:none}
  <p>© 2026 desiViral. All rights reserved.</p>
 </footer>
 
-<!-- EMAIL LOGIN MODAL -->
+<!-- ACCOUNT MODAL -->
 <div class="modal" id="authModal" onclick="closeAuthOutside(event)">
  <div class="modal-box">
   <div class="modal-head">
@@ -167,15 +171,19 @@ footer a{color:#bbb;margin-right:15px;text-decoration:none}
 
   <div id="emailPanel">
    <label>Email address</label>
-   <input class="field" id="emailInput" type="email" placeholder="Enter your email">
+   <input class="field" id="emailInput" type="email" placeholder="Enter your email" autocomplete="email">
+
    <label>Password</label>
-   <input class="field" id="passwordInput" type="password" placeholder="Enter password">
+   <input class="field" id="passwordInput" type="password" placeholder="Create or enter password" autocomplete="current-password">
+
    <button class="btn red" style="width:100%;margin-top:5px" onclick="emailLogin()">Login</button>
-   <button class="btn" style="width:100%;margin-top:10px" onclick="emailSignup()">Create Account</button>
+   <button class="btn" style="width:100%;margin-top:10px" onclick="emailSignup()">Create New Account</button>
   </div>
 
   <div class="status" id="authStatus"></div>
-  <p class="auth-help">By continuing, you agree to use this platform responsibly. You must be legally old enough to access its content in your location.</p>
+  <p class="auth-help">
+   You must be legally old enough to access this platform in your location.
+  </p>
  </div>
 </div>
 
@@ -193,7 +201,8 @@ footer a{color:#bbb;margin-right:15px;text-decoration:none}
 
 <script>
 const SUPABASE_URL="https://jnqdgkcvbfajckjyrqsj.supabase.co";
-const SUPABASE_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpucWRna2N2YmZhamNranlycXNqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3ODQ3MjcsImV4cCI6MjExMTM2MDcyN30.3Bm_MP_mSsNSLUw7xQvsFJqwAHhEuuwB_SQ_pNjAi0E";
+
+const SUPABASE_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJIUzI1NiIsInJlZiI6ImpucWRna2N2YmZhamNranlycXNqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3ODQ3MjcsImV4cCI6MjExMTM2MDcyN30.3Bm_MP_mSsNSLUw7xQvsFJqwAHhEuuwB_SQ_pNjAi0E";
 
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
@@ -218,12 +227,20 @@ function closeAuthOutside(event){
  if(event.target.id==="authModal")closeAuth();
 }
 
+/* NEW USER REGISTRATION */
 async function emailSignup(){
  const email=document.getElementById("emailInput").value.trim();
  const password=document.getElementById("passwordInput").value;
 
- if(!email||!password){
-  setStatus("Enter your email and password.");
+ if(!email){
+  setStatus("Please enter your email address.");
+  document.getElementById("emailInput").focus();
+  return;
+ }
+
+ if(!password){
+  setStatus("Please create a password.");
+  document.getElementById("passwordInput").focus();
   return;
  }
 
@@ -232,76 +249,63 @@ async function emailSignup(){
   return;
  }
 
- setStatus("Creating your account...");
+ setStatus("Creating your new account...");
 
- const {data,error}=await db.auth.signUp({email,password});
+ try{
+  const {data,error}=await db.auth.signUp({
+   email:email,
+   password:password
+  });
 
- if(error){
-  setStatus(error.message);
-  return;
- }
+  if(error){
+   setStatus("Registration failed: "+error.message);
+   return;
+  }
 
- if(data.session){
-  currentUser=data.user;
-  updateAccountUI();
-  closeAuth();
-  alert("Account created successfully!");
- }else{
-  setStatus("Account created. Check your email and confirm your account, then log in.");
+  if(data.session){
+   currentUser=data.user;
+   closeAuth();
+   alert("Your account has been created successfully!");
+  }else{
+   setStatus("Account created! Please check your email and click the confirmation link. Then return here and log in.");
+  }
+
+ }catch(error){
+  console.error(error);
+  setStatus("Something went wrong. Please try again.");
  }
 }
 
+/* EXISTING USER LOGIN */
 async function emailLogin(){
  const email=document.getElementById("emailInput").value.trim();
  const password=document.getElementById("passwordInput").value;
 
  if(!email||!password){
-  setStatus("Enter your email and password.");
+  setStatus("Please enter your email and password.");
   return;
  }
 
  setStatus("Logging in...");
 
- const {data,error}=await db.auth.signInWithPassword({email,password});
-
- if(error){
-  setStatus(error.message);
-  return;
- }
-
- currentUser=data.user;
- updateAccountUI();
- closeAuth();
- alert("Login successful!");
-}
-
-async function handleAuthButton(){
- if(currentUser){
-  const {error}=await db.auth.signOut();
+ try{
+  const {data,error}=await db.auth.signInWithPassword({
+   email:email,
+   password:password
+  });
 
   if(error){
-   alert(error.message);
+   setStatus("Login failed: "+error.message);
    return;
   }
 
-  currentUser=null;
-  updateAccountUI();
-  alert("You have logged out.");
- }else{
-  openAuth();
- }
-}
+  currentUser=data.user;
+  closeAuth();
+  alert("Login successful!");
 
-function updateAccountUI(){
- const button=document.getElementById("authButton");
- const account=document.getElementById("accountText");
-
- if(currentUser){
-  button.textContent="Logout";
-  account.textContent=currentUser.email||"Member";
- }else{
-  button.textContent="Login";
-  account.textContent="";
+ }catch(error){
+  console.error(error);
+  setStatus("Something went wrong. Please try again.");
  }
 }
 
@@ -314,40 +318,40 @@ async function checkSession(){
  }
 
  currentUser=data.session?.user||null;
- updateAccountUI();
 }
 
 db.auth.onAuthStateChange((_event,session)=>{
  currentUser=session?.user||null;
- updateAccountUI();
 });
 
+/* PREMIUM PAYMENT */
 async function startPremium(){
  if(!currentUser){
   openAuth();
-  setStatus("Please log in or create an account before continuing to Premium.");
+  setStatus("Please create an account or log in before continuing to Premium.");
   return;
  }
 
  const confirmed=confirm(
-  "Premium costs ₹199 per month. Continue to your UPI app? Payment must be manually verified."
+  "Premium costs ₹199 per month. Continue to your UPI app? Payment must be verified before Premium activation."
  );
 
  if(!confirmed)return;
 
  window.location.href=
-  "upi://pay?pa=8080650415%40airtel&pn=desiViral&am=199&cu=INR&tn=desiViral%20Premium";
+  "upi://pay?pa=ashishavhad%40slc&pn=desiViral&am=199&cu=INR&tn=desiViral%20Premium";
 }
 
 async function copyUPI(){
  try{
-  await navigator.clipboard.writeText("8080650415@airtel");
-  alert("UPI ID copied!");
+  await navigator.clipboard.writeText("ashishavhad@slc");
+  alert("UPI ID copied successfully!");
  }catch(error){
-  alert("UPI ID: 8080650415@airtel");
+  alert("UPI ID: ashishavhad@slc");
  }
 }
 
+/* LOAD FREE VIDEOS */
 async function loadVideos(){
  const grid=document.getElementById("videoGrid");
  grid.innerHTML="";
@@ -360,6 +364,7 @@ async function loadVideos(){
   .order("created_at",{ascending:false});
 
  if(error){
+  console.error(error);
   document.getElementById("videoCount").textContent="Connection error";
   document.getElementById("empty").style.display="block";
   document.getElementById("empty").textContent="Unable to load videos: "+error.message;
