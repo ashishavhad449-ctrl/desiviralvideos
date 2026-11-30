@@ -1,157 +1,666 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="6a97888e-site-verification" content="9dfed2f324c0dc519d88e9440ecef80a">
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="desiViralVideos - 18+ adult video platform. Adults only.">
-<title>desiViralVideos | 18+ Adult Videos</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090a0d">
+<meta name="description" content="DesiViralVideos — 18+ video platform for adults.">
+<title>DesiViralVideos | Premium Video Platform</title>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
+:root{
+ --bg:#090a0d;
+ --panel:#12141a;
+ --card:#171920;
+ --red:#ff3155;
+ --red-dark:#bd1838;
+ --text:#f5f5f7;
+ --muted:#9699a3;
+ --border:#292c34;
+ --green:#36c98f;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#090a0d;--card:#15171d;--red:#ff3155;--muted:#9699a3;--border:#292c34}
-html{scroll-behavior:smooth;scroll-padding-top:85px}
-body{background:var(--bg);color:#f5f5f7;font-family:Arial,sans-serif}
-header{height:70px;background:#111217;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;z-index:10}
-.logo{font-size:25px;font-weight:900;color:white;text-decoration:none}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+ background:var(--bg);
+ color:var(--text);
+ font-family:Inter,Arial,sans-serif;
+ min-height:100vh;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.hidden{display:none!important}
+
+/* HEADER */
+header{
+ height:76px;
+ padding:0 5%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ background:rgba(15,16,21,.96);
+ border-bottom:1px solid var(--border);
+ position:sticky;
+ top:0;
+ z-index:100;
+ backdrop-filter:blur(15px);
+}
+.logo{
+ font-size:27px;
+ font-weight:950;
+ letter-spacing:-1px;
+ color:#fff;
+}
 .logo span{color:var(--red)}
-nav{display:flex;gap:23px}
-nav a{color:#bbb;text-decoration:none;font-size:14px}
-nav a:hover{color:var(--red)}
-button{cursor:pointer;font:inherit}
-.btn{padding:11px 18px;border:1px solid var(--border);border-radius:7px;background:#202127;color:white}
-.red{background:var(--red);border-color:var(--red)}
-.hero{padding:90px 7%;background:radial-gradient(ellipse at 85% 50%,#451722,transparent 45%),linear-gradient(120deg,#191b22,#090a0d)}
-.eyebrow{color:var(--red);letter-spacing:3px;font-size:12px;font-weight:bold;margin-bottom:20px}
-.hero h1{font-size:clamp(38px,6vw,65px);line-height:1.1;max-width:750px}
+.nav{
+ display:flex;
+ align-items:center;
+ gap:25px;
+}
+.nav a{
+ color:#b9bbc4;
+ font-size:14px;
+ transition:.2s;
+}
+.nav a:hover{color:var(--red)}
+.header-actions{
+ display:flex;
+ align-items:center;
+ gap:10px;
+}
+.btn{
+ border:1px solid var(--border);
+ background:#20232b;
+ color:white;
+ border-radius:8px;
+ padding:11px 17px;
+ font-weight:700;
+ transition:.2s;
+}
+.btn:hover{transform:translateY(-1px);border-color:#555}
+.btn-red{
+ background:var(--red);
+ border-color:var(--red);
+}
+.btn-red:hover{background:var(--red-dark)}
+.menu-toggle{
+ display:none;
+ background:none;
+ border:0;
+ color:white;
+ font-size:25px;
+}
+
+/* HERO */
+.hero{
+ min-height:410px;
+ padding:85px 7%;
+ display:flex;
+ align-items:center;
+ background:
+ radial-gradient(ellipse at 85% 40%,rgba(255,49,85,.2),transparent 42%),
+ linear-gradient(120deg,#171820,#090a0d 75%);
+ border-bottom:1px solid var(--border);
+}
+.hero-content{max-width:760px}
+.eyebrow{
+ color:var(--red);
+ letter-spacing:3px;
+ font-size:11px;
+ font-weight:900;
+ margin-bottom:19px;
+}
+.hero h1{
+ font-size:clamp(40px,6vw,68px);
+ line-height:1.08;
+ letter-spacing:-2px;
+}
 .hero h1 span{color:var(--red)}
-.hero p{color:var(--muted);line-height:1.8;margin:20px 0 27px;max-width:550px}
-.search{display:flex;gap:10px;max-width:580px}
-.search input{flex:1;min-width:0;padding:15px;background:#15171d;color:white;border:1px solid #393c45;border-radius:7px}
+.hero p{
+ color:var(--muted);
+ line-height:1.8;
+ margin:20px 0 27px;
+ max-width:570px;
+}
+.search{
+ display:flex;
+ gap:10px;
+ max-width:570px;
+}
+.search input{
+ flex:1;
+ min-width:0;
+ background:#15171d;
+ border:1px solid #393c45;
+ border-radius:8px;
+ padding:15px;
+ color:white;
+ outline:none;
+}
+.search input:focus{border-color:var(--red)}
+
+/* COMMON SECTIONS */
 .section{padding:42px 5%}
-.heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:23px}
-.heading h2{font-size:23px}
-.muted{font-size:13px;color:var(--muted)}
-.categories{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:25px}
-.category{padding:10px 19px;background:#171920;color:#bbb;border:1px solid var(--border);border-radius:7px}
-.category.active,.category:hover{background:var(--red);color:white;border-color:var(--red)}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:10px;overflow:hidden;cursor:pointer;transition:.2s}
-.card:hover{transform:translateY(-4px);border-color:#555}
-.thumb{aspect-ratio:16/9;background:linear-gradient(135deg,#39202a,#171920);display:grid;place-items:center;position:relative;overflow:hidden}
-.thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.play{height:50px;width:50px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-size:20px}
-.video-info{padding:15px}
-.video-info h3{font-size:15px;margin-bottom:8px}
-.video-info p{font-size:12px;color:var(--muted)}
-.tag{position:absolute;top:10px;left:10px;background:#000b;padding:5px 8px;border-radius:4px;font-size:10px}
-.empty{padding:30px 0;color:var(--muted);display:none}
-.premium{padding:55px 5%;background:#141217;border-block:1px solid var(--border)}
-.premium-box{max-width:800px;margin:auto;text-align:center;background:linear-gradient(130deg,#29151e,#15171d);border:1px solid #612b3b;border-radius:15px;padding:40px 20px}
-.premium-label{color:var(--red);letter-spacing:3px;font-size:12px;font-weight:bold}
-.premium-box h2{font-size:32px;margin:17px 0}
-.price{font-size:50px;color:var(--red);font-weight:900;margin:15px}
-.price small{font-size:15px;color:#aaa;font-weight:normal}
-.features{list-style:none;color:#ccc;line-height:2.3;margin:20px}
-.upi{font-weight:bold;font-size:20px;margin:14px}
-.note{font-size:12px;color:#999;line-height:1.7;margin-top:20px}
-footer{padding:35px 5%;border-top:1px solid var(--border);display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;color:#999;font-size:13px}
-footer a{color:#bbb;margin-right:13px;text-decoration:none;line-height:2}
-footer a:hover{color:var(--red)}
-.modal{display:none;position:fixed;inset:0;background:#000e;z-index:50;align-items:center;justify-content:center;padding:15px;overflow-y:auto}
-.modal.show{display:flex}
-.modal-box{width:100%;max-width:500px;background:#15171d;border:1px solid #393c45;border-radius:12px;padding:22px}
-.modal-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:18px}
-.close{background:none;border:0;color:white;font-size:28px}
-.field{width:100%;padding:14px;margin:8px 0 14px;background:#090a0d;color:white;border:1px solid #393c45;border-radius:7px}
-.field:focus{outline:1px solid var(--red)}
-.status{font-size:13px;line-height:1.6;color:#ff9bad;min-height:22px;margin:8px 0}
-.auth-help{font-size:12px;color:#999;line-height:1.6;margin-top:14px}
-.policy-wrap{width:min(1100px,92%);margin:35px auto 65px}
-.policy-nav{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:20px}
-.policy-nav a{padding:9px 13px;background:#171920;border:1px solid var(--border);border-radius:7px;color:#ddd;text-decoration:none;font-size:13px}
+.heading{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:15px;
+ margin-bottom:23px;
+}
+.heading h2{font-size:23px;letter-spacing:-.4px}
+.muted{color:var(--muted);font-size:13px}
+
+/* CATEGORIES */
+.categories{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ overflow-x:auto;
+ padding:3px 0 15px;
+ scrollbar-width:thin;
+}
+.category{
+ white-space:nowrap;
+ padding:11px 19px;
+ border-radius:8px;
+ background:#171920;
+ color:#c1c2c9;
+ border:1px solid var(--border);
+ font-size:13px;
+ font-weight:700;
+}
+.category:hover,.category.active{
+ background:var(--red);
+ border-color:var(--red);
+ color:#fff;
+}
+
+/* VIDEO GRID */
+.video-grid{
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:20px;
+}
+.video-card{
+ min-width:0;
+ overflow:hidden;
+ border-radius:11px;
+ background:var(--card);
+ border:1px solid var(--border);
+ cursor:pointer;
+ transition:transform .2s,border-color .2s;
+}
+.video-card:hover{
+ transform:translateY(-4px);
+ border-color:#555;
+}
+.thumbnail{
+ position:relative;
+ width:100%;
+ aspect-ratio:16/9;
+ background:linear-gradient(135deg,#351b25,#171920);
+ overflow:hidden;
+ display:grid;
+ place-items:center;
+}
+.thumbnail img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ display:block;
+}
+.play-icon{
+ width:48px;
+ height:48px;
+ border-radius:50%;
+ background:var(--red);
+ display:grid;
+ place-items:center;
+ font-size:18px;
+ padding-left:3px;
+}
+.video-tag{
+ position:absolute;
+ top:10px;
+ left:10px;
+ background:#08090dcc;
+ border:1px solid #ffffff20;
+ padding:5px 8px;
+ border-radius:5px;
+ font-size:10px;
+ font-weight:800;
+}
+.video-details{padding:14px}
+.video-details h3{
+ font-size:14px;
+ line-height:1.5;
+ margin-bottom:7px;
+ overflow-wrap:anywhere;
+}
+.video-details p{
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.5;
+}
+.empty-state{
+ padding:45px 15px;
+ text-align:center;
+ color:var(--muted);
+ border:1px dashed var(--border);
+ border-radius:10px;
+}
+
+/* EXOCLICK */
+.ad-wrap{
+ width:100%;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ margin:20px auto 30px;
+ min-height:250px;
+ overflow:hidden;
+}
+.ad-inner{
+ width:300px;
+ min-height:250px;
+ max-width:100%;
+}
+
+/* PLAYER */
+.watch-section{
+ display:none;
+ width:min(1500px,94%);
+ margin:30px auto 50px;
+}
+.watch-section.active{display:block}
+.watch-topbar{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:17px;
+}
+.watch-topbar h2{font-size:19px}
+.watch-layout{
+ display:grid;
+ grid-template-columns:minmax(0,1fr) 330px;
+ gap:22px;
+ align-items:start;
+}
+.watch-main{min-width:0}
+.player-frame{
+ width:100%;
+ aspect-ratio:16/9;
+ background:#000;
+ border:1px solid var(--border);
+ border-radius:12px;
+ overflow:hidden;
+}
+.player-frame video{
+ width:100%;
+ height:100%;
+ object-fit:contain;
+ display:block;
+ background:#000;
+}
+.watch-title{
+ font-size:clamp(20px,2.5vw,30px);
+ line-height:1.35;
+ margin:18px 0 10px;
+}
+.watch-meta{
+ display:flex;
+ gap:12px;
+ align-items:center;
+ flex-wrap:wrap;
+ color:var(--muted);
+ font-size:13px;
+}
+.watch-description{
+ background:var(--card);
+ border:1px solid var(--border);
+ border-radius:10px;
+ padding:17px;
+ margin-top:17px;
+ color:#c8cad1;
+ font-size:14px;
+ line-height:1.8;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+}
+.player-actions{
+ display:flex;
+ gap:10px;
+ flex-wrap:wrap;
+ margin-top:16px;
+}
+.watch-sidebar{
+ background:#111217;
+ border:1px solid var(--border);
+ border-radius:12px;
+ padding:16px;
+ position:sticky;
+ top:92px;
+}
+.watch-sidebar h3{font-size:17px;margin-bottom:14px}
+.recommend-list{display:flex;flex-direction:column;gap:12px}
+.recommend-item{
+ display:grid;
+ grid-template-columns:110px minmax(0,1fr);
+ gap:10px;
+ align-items:center;
+ background:#191b22;
+ border:1px solid transparent;
+ border-radius:8px;
+ padding:7px;
+ text-align:left;
+ color:white;
+}
+.recommend-item:hover{border-color:#555}
+.recommend-thumb{
+ aspect-ratio:16/9;
+ overflow:hidden;
+ border-radius:6px;
+ background:#29202a;
+ display:grid;
+ place-items:center;
+}
+.recommend-thumb img{width:100%;height:100%;object-fit:cover}
+.recommend-copy strong{
+ display:-webkit-box;
+ -webkit-line-clamp:2;
+ -webkit-box-orient:vertical;
+ overflow:hidden;
+ font-size:12px;
+ line-height:1.5;
+}
+.recommend-copy span{
+ display:block;
+ color:var(--muted);
+ font-size:11px;
+ margin-top:5px;
+}
+.related-section{margin-top:30px}
+.related-section h3{margin-bottom:15px}
+.related-grid{
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:15px;
+}
+
+/* PREMIUM */
+.premium-section{
+ padding:65px 5%;
+ background:linear-gradient(135deg,#171219,#0d0e13);
+ border-block:1px solid #38202a;
+}
+.premium-box{
+ max-width:850px;
+ margin:auto;
+ padding:45px 25px;
+ text-align:center;
+ background:
+ radial-gradient(ellipse at 50% 0%,rgba(255,49,85,.17),transparent 65%),
+ #14151b;
+ border:1px solid #572536;
+ border-radius:17px;
+}
+.premium-label{
+ color:var(--red);
+ letter-spacing:4px;
+ font-size:11px;
+ font-weight:900;
+}
+.premium-box h2{
+ font-size:clamp(27px,4vw,39px);
+ margin:18px 0 10px;
+}
+.premium-box>p{color:var(--muted);line-height:1.7}
+.price{
+ font-size:55px;
+ color:var(--red);
+ font-weight:950;
+ margin:22px 0;
+}
+.price small{
+ font-size:15px;
+ color:#aaa;
+ font-weight:400;
+}
+.features{
+ list-style:none;
+ color:#d2d2d8;
+ line-height:2.4;
+ margin:20px 0;
+}
+.upi{
+ font-size:19px;
+ font-weight:800;
+ margin:12px 0 17px;
+}
+.note{
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.7;
+ margin-top:20px;
+}
+
+/* POLICIES */
+.policy-wrap{
+ width:min(1100px,92%);
+ margin:40px auto 65px;
+}
+.policy-nav{
+ display:flex;
+ flex-wrap:wrap;
+ gap:9px;
+ margin-bottom:20px;
+}
+.policy-nav a{
+ padding:9px 13px;
+ background:#171920;
+ border:1px solid var(--border);
+ border-radius:7px;
+ color:#ddd;
+ font-size:13px;
+}
 .policy-nav a:hover{background:var(--red)}
-.policy-section{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:26px;margin-bottom:18px;scroll-margin-top:90px}
+.policy-section{
+ background:var(--card);
+ border:1px solid var(--border);
+ border-radius:12px;
+ padding:26px;
+ margin-bottom:18px;
+ scroll-margin-top:90px;
+}
 .policy-section h2{font-size:23px;margin-bottom:13px}
 .policy-section h3{font-size:16px;margin:20px 0 7px}
-.policy-section p,.policy-section li{font-size:14px;color:#c4c6ce;line-height:1.8}
+.policy-section p,.policy-section li{
+ font-size:14px;
+ color:#c4c6ce;
+ line-height:1.8;
+}
 .policy-section p{margin:9px 0}
 .policy-section ul{padding-left:22px}
 .policy-section li{margin:6px 0}
 .policy-section a{color:#ff7189}
 .policy-date{font-size:12px;color:var(--muted);margin-bottom:15px}
-.contact-card{background:#111217;border:1px solid var(--border);border-radius:9px;padding:15px;margin-top:12px}
-.policy-notice{border-left:3px solid var(--red);background:#21151b;padding:12px;margin:15px 0;font-size:13px;color:#ddd}
-
-/* VIDEO PLAYER */
-.watch-section{display:none;width:min(1500px,94%);margin:28px auto 45px}
-.watch-section.active{display:block}
-.watch-topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
-.watch-topbar h2{font-size:19px}
-.watch-layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;align-items:start}
-.watch-main{min-width:0}
-.player-frame{width:100%;aspect-ratio:16/9;background:#000;border:1px solid #30333c;border-radius:13px;overflow:hidden}
-.player-frame video{width:100%;height:100%;display:block;object-fit:contain;background:#000}
-.watch-title{font-size:clamp(20px,2.4vw,29px);line-height:1.3;margin:18px 0 10px}
-.watch-meta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:13px}
-.watch-description{background:#15171d;border:1px solid var(--border);border-radius:10px;padding:17px;margin-top:17px;color:#c8cad1;font-size:14px;line-height:1.8;white-space:pre-wrap}
-.watch-sidebar{background:#111217;border:1px solid var(--border);border-radius:12px;padding:16px;position:sticky;top:88px}
-.watch-sidebar h3{font-size:17px;margin-bottom:14px}
-.recommend-list{display:flex;flex-direction:column;gap:13px}
-.recommend-item{display:grid;grid-template-columns:115px minmax(0,1fr);gap:11px;align-items:center;background:#191b22;border:1px solid transparent;border-radius:8px;padding:7px;cursor:pointer;text-align:left;color:white}
-.recommend-item:hover{border-color:#555}
-.recommend-thumb{aspect-ratio:16/9;border-radius:6px;background:linear-gradient(135deg,#39202a,#171920);display:grid;place-items:center;color:#fff;font-size:20px;overflow:hidden}
-.recommend-thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.recommend-copy strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12px;line-height:1.5}
-.recommend-copy span{display:block;color:var(--muted);font-size:11px;margin-top:6px}
-.watch-related{margin-top:28px}
-.watch-related h3{font-size:19px;margin-bottom:15px}
-.watch-related-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
-.watch-close{background:#22242c;border:1px solid #393c45;color:#fff;border-radius:7px;padding:9px 14px}
-.watch-close:hover{background:var(--red);border-color:var(--red)}
-
-@media(max-width:950px){.grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:760px){
- .watch-section{width:100%;margin:16px auto 30px}
- .watch-layout{grid-template-columns:1fr;gap:18px}
- .watch-sidebar{position:static;margin:0 12px}
- .recommend-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
- .recommend-item{grid-template-columns:1fr}
- .watch-main{padding:0 12px}
- .watch-related-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .player-frame{border-radius:0}
- .watch-topbar{padding:0 12px}
-}
-@media(max-width:600px){
- header{padding:0 15px}
- nav{display:none}
- .logo{font-size:21px}
- .hero{padding:55px 20px}
- .section{padding:30px 18px}
- .grid{grid-template-columns:1fr}
- .search{flex-direction:column}
- .premium-box h2{font-size:26px}
- .price{font-size:42px}
- footer{flex-direction:column}
- .policy-section{padding:19px}
- .policy-nav{display:grid;grid-template-columns:repeat(2,1fr)}
- .policy-nav a{text-align:center}
-}
-@media(max-width:480px){
- .recommend-list{grid-template-columns:1fr 1fr}
- .watch-related-grid{grid-template-columns:1fr 1fr}
+.contact-card{
+ background:#111217;
+ border:1px solid var(--border);
+ border-radius:9px;
+ padding:15px;
+ margin-top:12px;
 }
 
-/* 18+ WARNING SCREEN */
-.age-gate{position:fixed;inset:0;z-index:99999;background:rgba(5,6,9,.98);display:flex;align-items:center;justify-content:center;padding:20px}
-.age-gate-card{width:min(480px,100%);background:#15171d;border:1px solid #393c45;border-radius:16px;padding:30px;text-align:center;box-shadow:0 20px 80px #000b}
-.age-gate-mark{font-size:38px;font-weight:900;color:var(--red);margin-bottom:12px}
+/* FOOTER */
+footer{
+ padding:35px 5%;
+ border-top:1px solid var(--border);
+ display:flex;
+ justify-content:space-between;
+ flex-wrap:wrap;
+ gap:20px;
+ color:#999;
+ font-size:13px;
+}
+footer a{color:#bbb;margin-right:13px;line-height:2}
+footer a:hover{color:var(--red)}
+
+/* AUTH MODAL */
+.modal{
+ display:none;
+ position:fixed;
+ inset:0;
+ background:#000e;
+ z-index:500;
+ align-items:center;
+ justify-content:center;
+ padding:15px;
+ overflow-y:auto;
+}
+.modal.show{display:flex}
+.modal-box{
+ width:100%;
+ max-width:450px;
+ background:#15171d;
+ border:1px solid #393c45;
+ border-radius:13px;
+ padding:24px;
+}
+.modal-head{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:18px;
+}
+.close{
+ background:none;
+ border:0;
+ color:white;
+ font-size:28px;
+}
+.field{
+ width:100%;
+ padding:14px;
+ margin:8px 0 14px;
+ background:#090a0d;
+ color:white;
+ border:1px solid #393c45;
+ border-radius:7px;
+}
+.field:focus{outline:1px solid var(--red)}
+.status{
+ font-size:13px;
+ line-height:1.6;
+ color:#ff9bad;
+ min-height:22px;
+ margin:8px 0;
+ overflow-wrap:anywhere;
+}
+.auth-help{
+ font-size:12px;
+ color:#999;
+ line-height:1.6;
+ margin-top:14px;
+}
+
+/* AGE GATE */
+.age-gate{
+ position:fixed;
+ inset:0;
+ z-index:99999;
+ background:rgba(5,6,9,.98);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+}
+.age-gate-card{
+ width:min(480px,100%);
+ background:#15171d;
+ border:1px solid #393c45;
+ border-radius:16px;
+ padding:30px;
+ text-align:center;
+ box-shadow:0 20px 80px #000b;
+}
+.age-gate-mark{
+ font-size:42px;
+ font-weight:950;
+ color:var(--red);
+ margin-bottom:12px;
+}
 .age-gate-card h1{font-size:27px;margin-bottom:12px}
-.age-gate-card p{font-size:14px;line-height:1.7;color:#b8bac2;margin:10px 0}
-.age-gate-actions{display:flex;gap:10px;margin-top:8px}
+.age-gate-card p{
+ font-size:14px;
+ line-height:1.7;
+ color:#b8bac2;
+ margin:10px 0;
+}
+.age-gate-actions{
+ display:flex;
+ gap:10px;
+ margin-top:20px;
+}
 .age-gate-actions button{flex:1}
 body.age-locked{overflow:hidden}
-@media(max-width:480px){
+
+/* RESPONSIVE */
+@media(max-width:1050px){
+ .video-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .related-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:800px){
+ .nav{
+  display:none;
+  position:absolute;
+  top:76px;
+  left:0;
+  right:0;
+  padding:20px;
+  background:#111217;
+  border-bottom:1px solid var(--border);
+  flex-direction:column;
+  align-items:flex-start;
+ }
+ .nav.open{display:flex}
+ .menu-toggle{display:block}
+ .watch-layout{grid-template-columns:1fr}
+ .watch-sidebar{position:static}
+ .recommend-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .recommend-item{grid-template-columns:1fr}
+ .related-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+ header{padding:0 16px}
+ .logo{font-size:22px}
+ .header-actions .btn{padding:9px 11px;font-size:12px}
+ .hero{padding:60px 22px;min-height:350px}
+ .hero h1{letter-spacing:-1px}
+ .section{padding:30px 17px}
+ .video-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+ .video-details{padding:10px}
+ .video-details h3{font-size:12px}
+ .video-details p{font-size:11px}
+ .heading h2{font-size:20px}
+ .search{flex-direction:column}
+ .premium-box{padding:35px 17px}
+ .price{font-size:44px}
+ .policy-section{padding:19px}
+ .policy-nav{display:grid;grid-template-columns:repeat(2,1fr)}
+ .policy-nav a{text-align:center;font-size:12px}
+ footer{flex-direction:column}
+ .watch-section{width:100%;margin:18px auto 30px}
+ .watch-main{padding:0 12px}
+ .watch-topbar{padding:0 12px}
+ .player-frame{border-radius:0}
+ .watch-sidebar{margin:0 12px}
+ .recommend-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .related-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .age-gate-card{padding:23px}
  .age-gate-actions{flex-direction:column}
 }
@@ -160,51 +669,81 @@ body.age-locked{overflow:hidden}
 
 <body class="age-locked">
 
-<!-- 18+ WARNING -->
-<div class="age-gate" id="ageGate" role="dialog" aria-modal="true" aria-labelledby="ageGateTitle">
+<!-- 18+ SELF-DECLARATION WARNING -->
+<div class="age-gate" id="ageGate" role="dialog"
+ aria-modal="true" aria-labelledby="ageGateTitle">
  <div class="age-gate-card">
   <div class="age-gate-mark">18+</div>
-  <h1 id="ageGateTitle">Adults Only — 18+</h1>
-  <p>This website contains adult content intended only for adults aged 18 or older.</p>
-  <p>By selecting <strong>Enter</strong>, you confirm that you are at least 18 years old and legally permitted to view this content in your location.</p>
+  <h1 id="ageGateTitle">Adults Only</h1>
+  <p>This website is intended only for adults aged 18 or older.</p>
+  <p>By entering, you confirm that you are at least 18 years old and legally permitted to view this content in your location.</p>
   <div class="age-gate-actions">
-   <button class="btn red" type="button" onclick="confirmAdultEntry()">I am 18 or older — Enter</button>
-   <button class="btn" type="button" onclick="rejectAdultEntry()">I am under 18 — Exit</button>
+   <button class="btn btn-red" onclick="confirmAdultEntry()">
+    I am 18 or older — Enter
+   </button>
+   <button class="btn" onclick="rejectAdultEntry()">
+    I am under 18 — Exit
+   </button>
   </div>
-  <p style="font-size:11px;color:#858892;margin-top:18px">Please leave this website if you are under 18.</p>
+  <p style="font-size:11px;margin-top:17px">
+   Please leave this website if you are under 18.
+  </p>
  </div>
 </div>
 
 <header>
  <a class="logo" href="#home">desi<span>Viral</span></a>
- <nav>
+
+ <nav class="nav" id="mainNav">
   <a href="#home">Home</a>
   <a href="#categories">Categories</a>
   <a href="#videos">Discover</a>
   <a href="#premium">Premium</a>
   <a href="#about">About</a>
  </nav>
+
+ <div class="header-actions">
+  <button class="btn btn-red" id="accountButton" onclick="openAuth()">Login</button>
+  <button class="menu-toggle" onclick="toggleMenu()" aria-label="Open menu">☰</button>
+ </div>
 </header>
 
 <section class="hero" id="home">
- <div class="eyebrow">DISCOVER SOMETHING NEW</div>
- <h1>18+ Adult Videos.<br><span>Explore More.</span></h1>
- <p>Explore the latest adult video categories. Strictly for adults aged 18 and above.</p>
- <div class="search">
-  <input id="searchInput" type="search" placeholder="Search videos...">
-  <button class="btn red" onclick="renderVideos()">Search</button>
+ <div class="hero-content">
+  <div class="eyebrow">DESIVIRALVIDEOS • PREMIUM EXPERIENCE</div>
+  <h1>Discover More.<br><span>Experience Better.</span></h1>
+  <p>Explore videos, discover new content and enjoy a modern video experience. Adults only.</p>
+  <div class="search">
+   <input id="searchInput" type="search" placeholder="Search videos..." autocomplete="off">
+   <button class="btn btn-red" onclick="renderVideos()">Search</button>
+  </div>
  </div>
 </section>
 
 <section class="section" id="categories">
- <div class="heading"><h2>Explore Categories</h2></div>
+ <div class="heading">
+  <h2>Explore Categories</h2>
+  <span class="muted">Choose a category</span>
+ </div>
+
  <div class="categories">
-  <button class="category" onclick="filterVideos('Russian Hot Video',this)">Russian Hot Video</button>
-  <button class="category" onclick="filterVideos('American Hot Video',this)">American Hot Video</button>
-  <button class="category" onclick="filterVideos('Bhabhi Hot Video',this)">Bhabhi Hot Video</button>
-  <button class="category active" onclick="filterVideos('all',this)">All Categories</button>
-  <button class="category" onclick="document.getElementById('premium').scrollIntoView({behavior:'smooth'})">Premium</button>
-  <button class="category" onclick="filterVideos('Couples',this)">Couples</button>
+  <button class="category" data-category="Russian Hot Video"
+   onclick="filterVideos('Russian Hot Video',this)">Russian Hot Video</button>
+
+  <button class="category" data-category="American Hot Video"
+   onclick="filterVideos('American Hot Video',this)">American Hot Video</button>
+
+  <button class="category" data-category="Bhabhi Hot Video"
+   onclick="filterVideos('Bhabhi Hot Video',this)">Bhabhi Hot Video</button>
+
+  <button class="category active" data-category="all"
+   onclick="filterVideos('all',this)">All Categories</button>
+
+  <button class="category" data-category="premium"
+   onclick="filterVideos('premium',this)">Premium</button>
+
+  <button class="category" data-category="Couples"
+   onclick="filterVideos('Couples',this)">Couples</button>
  </div>
 </section>
 
@@ -214,71 +753,102 @@ body.age-locked{overflow:hidden}
   <span class="muted" id="videoCount">Loading...</span>
  </div>
 
- <!-- ExoClick 300x250 Banner Ad -->
- <div class="exoclick-banner" style="width:100%;display:flex;justify-content:center;margin:25px auto;">
-  <div style="width:300px;min-height:250px;">
-   <script async type="application/javascript" src="https://a.magsrv.com/ad-provider.js"></script>
+ <!-- ExoClick Banner Zone 6115532 -->
+ <div class="ad-wrap">
+  <div class="ad-inner">
+   <script async type="application/javascript"
+    src="https://a.magsrv.com/ad-provider.js"></script>
    <ins class="eas6a97888e2" data-zoneid="6115532"></ins>
-   <script>(AdProvider = window.AdProvider || []).push({"serve": {}});</script>
+   <script>
+    (AdProvider = window.AdProvider || []).push({"serve": {}});
+   </script>
   </div>
  </div>
 
- <div class="grid" id="videoGrid"></div>
- <div class="empty" id="empty">No videos found.</div>
+ <div class="video-grid" id="videoGrid"></div>
+ <div class="empty-state hidden" id="empty">
+  No videos found in this category.
+ </div>
+ <div class="status" id="videoStatus" role="status"></div>
 </section>
 
 <!-- VIDEO PLAYER -->
 <section class="watch-section" id="watchSection">
  <div class="watch-topbar">
   <h2>Now Playing</h2>
-  <button class="watch-close" onclick="closePlayer()">← Back to videos</button>
+  <button class="btn" onclick="closePlayer()">← Back to videos</button>
  </div>
+
  <div class="watch-layout">
   <div class="watch-main">
    <div class="player-frame">
-    <video id="player" controls playsinline controlslist="nodownload"></video>
+    <video id="player" controls playsinline preload="metadata"></video>
    </div>
+
    <h1 class="watch-title" id="playerTitle">Video title</h1>
+
    <div class="watch-meta">
-    <span id="playerCategory">Adult Videos</span>
+    <span id="playerCategory">Category</span>
     <span>•</span>
-    <span>desiViralVideos</span>
+    <span>DesiViralVideos</span>
    </div>
+
    <div class="watch-description" id="playerDescription"></div>
+
+   <div class="player-actions">
+    <button class="btn btn-red" onclick="shareCurrentVideo()">↗ Share Video</button>
+    <button class="btn" onclick="copyCurrentVideoLink()">Copy Link</button>
+   </div>
+   <div class="status" id="shareStatus"></div>
   </div>
+
   <aside class="watch-sidebar">
    <h3>Up Next</h3>
    <div class="recommend-list" id="recommendList"></div>
   </aside>
  </div>
- <div class="watch-related">
-  <h3>More videos</h3>
-  <div class="watch-related-grid" id="relatedGrid"></div>
+
+ <div class="related-section">
+  <h3>More Videos</h3>
+  <div class="related-grid" id="relatedGrid"></div>
  </div>
 </section>
 
-<section class="premium" id="premium">
+<!-- PREMIUM -->
+<section class="premium-section" id="premium">
  <div class="premium-box">
   <div class="premium-label">DESIVIRAL PREMIUM</div>
   <h2>Upgrade Your Experience</h2>
-  <p class="muted">Unlock the premium experience.</p>
+  <p>Get access to exclusive Premium content.</p>
+
   <div class="price">₹199 <small>/ month</small></div>
+
   <ul class="features">
-   <li>✓ Access to premium content</li>
-   <li>✓ Exclusive videos</li>
-   <li>✓ Watch anytime</li>
+   <li>✓ Premium video access</li>
+   <li>✓ Exclusive content</li>
+   <li>✓ Watch on supported devices</li>
   </ul>
-  <p class="muted">PAY USING UPI</p>
+
+  <p>PAY USING UPI</p>
   <div class="upi">ashishavhad@slc</div>
-  <button class="btn red" onclick="startPremium()">Get Premium</button>
+
+  <button class="btn btn-red" onclick="startPremium()">Get Premium</button>
   <button class="btn" onclick="copyUPI()">Copy UPI ID</button>
-  <p class="note">Premium access is activated only after payment verification. UPI payment does not automatically activate membership. Monthly renewal is not automatic.</p>
+
+  <p class="note">
+   Payment is subject to manual verification. Premium access is not activated
+   automatically by opening a UPI application. The displayed price and access
+   period should be confirmed before payment.
+  </p>
  </div>
 </section>
 
-<!-- POLICIES -->
+<!-- ORIGINAL POLICY INFORMATION -->
 <div class="policy-wrap" id="about">
- <div class="heading"><h2>Policies & Information</h2></div>
+ <div class="heading">
+  <h2>Policies & Information</h2>
+ </div>
+
  <div class="policy-nav">
   <a href="#about-us">About Us</a>
   <a href="#privacy">Privacy Policy</a>
@@ -290,7 +860,7 @@ body.age-locked{overflow:hidden}
 
  <section class="policy-section" id="about-us">
   <h2>About Us</h2>
-  <p>desiViralVideos is an 18+ adult video platform. Access is restricted to adults. All uploaded content must feature adults who have freely consented to its creation and distribution.</p>
+  <p>DesiViralVideos is an 18+ video platform intended for adults. All content must feature adults who have freely consented to its creation and distribution.</p>
   <p>The platform may offer free content and an optional paid Premium membership. Premium features, availability and pricing will be shown on the website before a customer makes a purchase.</p>
   <p>We publish content only where we have the necessary rights, permissions or another lawful basis to make it available. We respect intellectual property and applicable content laws.</p>
  </section>
@@ -299,6 +869,7 @@ body.age-locked{overflow:hidden}
   <h2>Privacy Policy</h2>
   <div class="policy-date">Last updated: 29 November 2026</div>
   <p>This Privacy Policy explains how DesiViralVideos collects, uses and protects information when you visit or use our website.</p>
+
   <h3>1. Information We Collect</h3>
   <ul>
    <li>Account information such as email address and authentication details.</li>
@@ -306,6 +877,7 @@ body.age-locked{overflow:hidden}
    <li>Support messages and information you choose to provide.</li>
    <li>Payment status and transaction references supplied by payment providers.</li>
   </ul>
+
   <h3>2. How We Use Information</h3>
   <ul>
    <li>To create and manage user accounts.</li>
@@ -313,18 +885,25 @@ body.age-locked{overflow:hidden}
    <li>To process and verify payments.</li>
    <li>To respond to support requests and maintain security.</li>
   </ul>
+
   <h3>3. Third-Party Services</h3>
   <p>We may use third-party service providers for hosting, authentication, database/storage and payment processing. Our platform uses Supabase for certain authentication and database functions and Vercel for website hosting.</p>
+
   <h3>4. Cookies</h3>
   <p>Our website or service providers may use essential cookies or similar technologies to maintain sessions, remember settings and improve security.</p>
+
   <h3>5. Sharing and Retention</h3>
   <p>We do not sell personal information. We may share limited information with service providers who help operate the platform, or where required by law.</p>
+
   <h3>6. Security</h3>
   <p>We use reasonable technical and organisational measures intended to protect information. No internet transmission or storage system can be guaranteed to be completely secure.</p>
+
   <h3>7. Your Choices</h3>
   <p>You may contact us to request access to, correction of or deletion of personal information associated with your account, subject to applicable law.</p>
+
   <h3>8. Children's Privacy</h3>
   <p>The platform is not intended for children under 18. We do not knowingly seek to collect personal information from children.</p>
+
   <h3>9. Changes</h3>
   <p>We may update this policy when our services or legal requirements change.</p>
  </section>
@@ -333,24 +912,33 @@ body.age-locked{overflow:hidden}
   <h2>Terms & Conditions</h2>
   <div class="policy-date">Last updated: 29 November 2026</div>
   <p>By accessing or using DesiViralVideos, you agree to these Terms & Conditions. If you do not agree, please do not use the platform.</p>
+
   <h3>1. Eligibility and Accounts</h3>
   <p>You must be at least 18 years old to create an account or use paid services. You must provide accurate information and keep your login credentials confidential.</p>
+
   <h3>2. Acceptable Use</h3>
   <p>You must not misuse the website, attempt unauthorised access, interfere with its operation, upload malware, infringe intellectual property or privacy rights, or use the service for unlawful activity.</p>
+
   <h3>3. Content and Intellectual Property</h3>
   <p>Website design, branding, software and original materials are protected by applicable intellectual property laws. You may view content for personal, non-commercial use only unless you have permission or the law allows otherwise.</p>
   <p>Users or third-party contributors must only submit content they are legally entitled to share.</p>
+
   <h3>4. Free and Premium Services</h3>
   <p>Some content may be available without charge. Premium membership is an optional paid service currently advertised at ₹199 per month.</p>
+
   <h3>5. Payments and Membership</h3>
   <p>A membership becomes active only after payment has been successfully verified and the account has been updated. A payment screen, UPI app launch or screenshot alone does not establish successful payment.</p>
   <p>Recurring billing will apply only if it is expressly presented, authorised by you and supported by the payment provider. A one-time UPI payment is not permission for automatic recurring debits.</p>
+
   <h3>6. Suspension and Termination</h3>
   <p>We may suspend or restrict access where reasonably necessary for security, suspected fraud, unlawful activity or breach of these terms.</p>
+
   <h3>7. Availability</h3>
   <p>We aim to keep the platform available but do not guarantee uninterrupted access.</p>
+
   <h3>8. Disclaimers and Liability</h3>
   <p>Nothing in these terms excludes liability or consumer rights that cannot legally be excluded or limited.</p>
+
   <h3>9. Governing Law</h3>
   <p>These terms are governed by the laws of India, subject to applicable consumer protection laws and mandatory legal rights.</p>
  </section>
@@ -358,31 +946,42 @@ body.age-locked{overflow:hidden}
  <section class="policy-section" id="refund">
   <h2>Refund & Cancellation Policy</h2>
   <div class="policy-date">Last updated: 29 November 2026</div>
+
   <h3>1. Membership Price</h3>
   <p>The website currently displays Premium membership at ₹199 per month. The price and billing terms applicable to your order will be shown before you confirm payment.</p>
+
   <h3>2. Cancellation</h3>
   <p>If a recurring subscription option is introduced, cancellation instructions will be provided in the account or payment-provider interface. A one-time UPI payment does not automatically renew.</p>
+
   <h3>3. Refund Requests</h3>
   <p>Requests are reviewed individually. You may contact us if you were charged incorrectly, paid more than once for the same order, did not receive purchased access after successful payment, or experienced a material service issue.</p>
+
   <h3>4. Failed, Pending or Duplicate Payments</h3>
   <p>If money is debited but the order shows pending or failed, please allow the payment provider's normal settlement/reversal period. If the issue remains unresolved, email us with the transaction reference, date, amount and account email. Never send your UPI PIN, OTP or password.</p>
+
   <h3>5. How to Request Help</h3>
   <p>Email <a href="mailto:desiprimiumsupport@gmail.com">desiprimiumsupport@gmail.com</a> from your registered email address. Include your order or transaction reference.</p>
-  <div class="policy-notice">Nothing in this policy is intended to remove or restrict any refund, cancellation or consumer right available to you under applicable Indian law.</div>
+
+  <p>Nothing in this policy is intended to remove or restrict any refund, cancellation or consumer right available to you under applicable Indian law.</p>
  </section>
 
  <section class="policy-section" id="delivery">
   <h2>Digital Service Delivery Policy</h2>
   <div class="policy-date">Last updated: 29 November 2026</div>
   <p>DesiViralVideos provides digital content and online membership access. No physical product is shipped.</p>
+
   <h3>1. Free Content</h3>
   <p>Free content is generally available on the website without payment, subject to availability.</p>
+
   <h3>2. Premium Access</h3>
   <p>After a Premium payment is successfully confirmed by the payment provider and verified by our system, the Premium entitlement will be applied to the account used for the purchase.</p>
+
   <h3>3. Delivery Time</h3>
   <p>Digital access is intended to be provided electronically after successful payment verification. If access is not available after confirmation, contact support with your registered email and transaction reference.</p>
+
   <h3>4. Access Period</h3>
   <p>Premium access lasts for the period shown at checkout. Automatic activation will not be promised until payment verification is operational.</p>
+
   <h3>5. Technical Requirements</h3>
   <p>You need a compatible internet-connected device, browser and valid account to use the service.</p>
  </section>
@@ -390,11 +989,15 @@ body.age-locked{overflow:hidden}
  <section class="policy-section" id="contact">
   <h2>Contact Us</h2>
   <p>For account, membership, payment, privacy or content-related questions, contact our support team.</p>
+
   <div class="contact-card">
    <p><b>Platform:</b> DesiViralVideos</p>
-   <p><b>Support email:</b> <a href="mailto:desiprimiumsupport@gmail.com">desiprimiumsupport@gmail.com</a></p>
+   <p><b>Support email:</b>
+    <a href="mailto:desiprimiumsupport@gmail.com">desiprimiumsupport@gmail.com</a>
+   </p>
    <p><b>Correspondence address:</b> At/Post Kalyan, Kolshewadi, Near Durga Mata Mandir, Kalyan – 421306, Maharashtra, India.</p>
   </div>
+
   <p>Please include your registered email address and relevant order reference when contacting us. Never share passwords, OTPs, UPI PINs or full payment credentials.</p>
  </section>
 </div>
@@ -402,8 +1005,9 @@ body.age-locked{overflow:hidden}
 <footer>
  <div>
   <div class="logo">desi<span>Viral</span></div>
-  <p>18+ Adult Video Platform.</p>
+  <p style="margin-top:8px">Premium Video Experience.</p>
  </div>
+
  <div>
   <a href="#about-us">About Us</a>
   <a href="#privacy">Privacy Policy</a>
@@ -412,6 +1016,7 @@ body.age-locked{overflow:hidden}
   <a href="#delivery">Delivery Policy</a>
   <a href="#contact">Contact Us</a>
  </div>
+
  <p>© 2026 DesiViralVideos. All rights reserved.</p>
 </footer>
 
@@ -425,344 +1030,428 @@ body.age-locked{overflow:hidden}
    </div>
    <button class="close" onclick="closeAuth()">×</button>
   </div>
+
   <label>Email address</label>
-  <input class="field" id="emailInput" type="email" placeholder="Enter your email" autocomplete="email">
+  <input class="field" id="emailInput" type="email"
+   placeholder="Enter your email" autocomplete="email">
+
   <label>Password</label>
-  <input class="field" id="passwordInput" type="password" placeholder="Create or enter password" autocomplete="current-password">
-  <button class="btn red" style="width:100%;margin-top:5px" onclick="emailLogin()">Login</button>
-  <button class="btn" style="width:100%;margin-top:10px" onclick="emailSignup()">Create New Account</button>
+  <input class="field" id="passwordInput" type="password"
+   placeholder="Enter your password" autocomplete="current-password">
+
+  <button class="btn btn-red" style="width:100%" onclick="emailLogin()">Login</button>
+  <button class="btn" style="width:100%;margin-top:10px"
+   onclick="emailSignup()">Create New Account</button>
+
   <div class="status" id="authStatus"></div>
-  <p class="auth-help">You must be legally old enough to access this platform in your location.</p>
+  <p class="auth-help">You must be at least 18 years old and legally permitted to access this platform.</p>
  </div>
 </div>
 
 <script>
-const SUPABASE_URL="https://jnqdgkcvbfajckjyrqsj.supabase.co";
-const SUPABASE_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpucWRna2N2YmZhamNranlycXNqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3ODQ3MjcsImV4cCI6MjExMTM2MDcyN30.3Bm_MP_mSsNSLUw7xQvsFJqwAHhEuuwB_SQ_pNjAi0E"
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-let videos=[];
-let activeCategory="all";
-let currentUser=null;
+/* SUPABASE CONFIGURATION — ORIGINAL PROJECT */
+const SUPABASE_URL = "https://jnqdgkcvbfajckjyrqsj.supabase.co";
 
-function setStatus(message){
- document.getElementById("authStatus").textContent=message;
+const SUPABASE_KEY =
+"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpucWRna2N2YmZhamNranlycXNqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3ODQ3MjcsImV4cCI6MjExMTM2MDcyN30.3Bm_MP_mSsNSLUw7xQvsFJqwAHhEuuwB_SQ_pNjAi0E";
+
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+let videos = [];
+let activeCategory = "all";
+let currentUser = null;
+let currentVideo = null;
+
+/* SMALL HELPERS */
+function byId(id){
+ return document.getElementById(id);
 }
 
+function setAuthStatus(message){
+ byId("authStatus").textContent = message;
+}
+
+function toggleMenu(){
+ byId("mainNav").classList.toggle("open");
+}
+
+document.querySelectorAll("#mainNav a").forEach(link=>{
+ link.addEventListener("click",()=>{
+  byId("mainNav").classList.remove("open");
+ });
+});
+
+/* AGE GATE */
+function startWebsite(){
+ document.body.classList.remove("age-locked");
+ byId("ageGate").style.display = "none";
+ initializeWebsite();
+}
+
+function confirmAdultEntry(){
+ try{
+  sessionStorage.setItem("desiviral_age_confirmed","yes");
+ }catch(error){}
+ startWebsite();
+}
+
+function rejectAdultEntry(){
+ const card = document.querySelector(".age-gate-card");
+ card.querySelector("h1").textContent = "Access Restricted";
+ card.querySelectorAll("p")[0].textContent =
+  "You must be at least 18 years old to access this website.";
+ card.querySelectorAll("p")[1].textContent =
+  "Please close this tab and do not continue.";
+ card.querySelector(".age-gate-actions").style.display = "none";
+}
+
+function initializeAgeGate(){
+ let accepted = false;
+
+ try{
+  accepted = sessionStorage.getItem("desiviral_age_confirmed") === "yes";
+ }catch(error){}
+
+ if(accepted){
+  startWebsite();
+ }
+}
+
+/* AUTHENTICATION */
 function openAuth(){
- setStatus("");
- document.getElementById("authModal").classList.add("show");
+ setAuthStatus("");
+ byId("authModal").classList.add("show");
 }
 
 function closeAuth(){
- document.getElementById("authModal").classList.remove("show");
+ byId("authModal").classList.remove("show");
 }
 
 function closeAuthOutside(event){
- if(event.target.id==="authModal")closeAuth();
+ if(event.target.id === "authModal"){
+  closeAuth();
+ }
 }
 
 async function emailSignup(){
- const email=document.getElementById("emailInput").value.trim();
- const password=document.getElementById("passwordInput").value;
+ const email = byId("emailInput").value.trim();
+ const password = byId("passwordInput").value;
 
- if(!email||!password){
-  setStatus("Please enter your email and password.");
+ if(!email || !password){
+  setAuthStatus("Please enter your email and password.");
   return;
  }
 
- if(password.length<6){
-  setStatus("Password must contain at least 6 characters.");
+ if(password.length < 6){
+  setAuthStatus("Password must contain at least 6 characters.");
   return;
  }
 
- setStatus("Creating your account...");
+ setAuthStatus("Creating account...");
 
  try{
-  const {data,error}=await db.auth.signUp({email,password});
-  if(error){
-   setStatus("Registration failed: "+error.message);
-   return;
-  }
+  const {data,error} = await db.auth.signUp({email,password});
+
+  if(error) throw error;
+
   if(data.session){
-   currentUser=data.user;
+   currentUser = data.user;
    closeAuth();
-   alert("Account created successfully!");
+   updateAccountButton();
+   alert("Account created successfully.");
   }else{
-   setStatus("Account created! Check your email and confirm your account, then log in.");
+   setAuthStatus("Account created. Check your email to confirm your account.");
   }
  }catch(error){
-  console.error(error);
-  setStatus("Something went wrong. Please try again.");
+  setAuthStatus("Registration failed: " + error.message);
  }
 }
 
 async function emailLogin(){
- const email=document.getElementById("emailInput").value.trim();
- const password=document.getElementById("passwordInput").value;
+ const email = byId("emailInput").value.trim();
+ const password = byId("passwordInput").value;
 
- if(!email||!password){
-  setStatus("Please enter your email and password.");
+ if(!email || !password){
+  setAuthStatus("Please enter your email and password.");
   return;
  }
 
- setStatus("Logging in...");
+ setAuthStatus("Logging in...");
 
  try{
-  const {data,error}=await db.auth.signInWithPassword({email,password});
-  if(error){
-   setStatus("Login failed: "+error.message);
-   return;
-  }
-  currentUser=data.user;
+  const {data,error} = await db.auth.signInWithPassword({email,password});
+
+  if(error) throw error;
+
+  currentUser = data.user;
   closeAuth();
-  alert("Login successful!");
+  updateAccountButton();
  }catch(error){
-  console.error(error);
-  setStatus("Something went wrong. Please try again.");
+  setAuthStatus("Login failed: " + error.message);
  }
 }
 
 async function checkSession(){
- const {data,error}=await db.auth.getSession();
+ const {data,error} = await db.auth.getSession();
+
  if(error){
-  console.error(error);
+  console.error("Session error:",error);
   return;
  }
- currentUser=data.session?.user||null;
+
+ currentUser = data.session?.user || null;
+ updateAccountButton();
 }
 
-db.auth.onAuthStateChange((_event,session)=>{
- currentUser=session?.user||null;
-});
+function updateAccountButton(){
+ const button = byId("accountButton");
 
-/* PREMIUM PAYMENT - MANUAL VERIFICATION FOR NOW */
+ if(currentUser){
+  button.textContent = "Account";
+  button.onclick = logout;
+ }else{
+  button.textContent = "Login";
+  button.onclick = openAuth;
+ }
+}
+
+async function logout(){
+ const {error} = await db.auth.signOut();
+
+ if(error){
+  alert("Logout failed: " + error.message);
+  return;
+ }
+
+ currentUser = null;
+ updateAccountButton();
+}
+
+/* PREMIUM PAYMENT — MANUAL VERIFICATION */
 async function startPremium(){
  if(!currentUser){
   openAuth();
-  setStatus("Please log in or create an account before continuing to Premium.");
+  setAuthStatus("Please log in before continuing.");
   return;
  }
 
- const confirmed=confirm("Premium costs ₹199 per month. Continue to your UPI app? Payment must be verified before Premium activation.");
- if(!confirmed)return;
+ const confirmed = confirm(
+  "Premium membership is displayed at ₹199. Continue to your UPI application? Access is provided only after payment verification."
+ );
 
- window.location.href="upi://pay?pa=ashishavhad%40slc&pn=desiViral&am=199&cu=INR&tn=desiViral%20Premium";
+ if(!confirmed) return;
+
+ window.location.href =
+  "upi://pay?pa=ashishavhad%40slc&pn=DesiViralVideos&am=199&cu=INR&tn=Premium%20Membership";
 }
 
 async function copyUPI(){
  try{
   await navigator.clipboard.writeText("ashishavhad@slc");
-  alert("UPI ID copied successfully!");
+  alert("UPI ID copied.");
  }catch(error){
   alert("UPI ID: ashishavhad@slc");
  }
 }
 
-/* LOAD PUBLISHED FREE VIDEOS */
+/* LOAD VIDEOS
+   Public page displays published FREE videos.
+   Premium membership validation needs a separate secure
+   payment-verification and entitlement system.
+*/
 async function loadVideos(){
- document.getElementById("videoCount").textContent="Loading...";
+ byId("videoCount").textContent = "Loading...";
+ byId("videoStatus").textContent = "";
 
- const {data,error}=await db.from("videos")
-  .select("id,title,description,category,video_url,thumbnail_url,access_level")
+ const {data,error} = await db
+  .from("videos")
+  .select("id,title,description,category,video_url,thumbnail_url,access_level,created_at")
   .eq("is_published",true)
   .eq("access_level","free")
   .order("created_at",{ascending:false});
 
  if(error){
-  console.error(error);
-  document.getElementById("videoCount").textContent="Connection error";
-  document.getElementById("empty").style.display="block";
-  document.getElementById("empty").textContent="Unable to load videos: "+error.message;
+  console.error("Video loading error:",error);
+  byId("videoCount").textContent = "Connection error";
+  byId("videoStatus").textContent = "Unable to load videos: " + error.message;
+  byId("empty").classList.remove("hidden");
   return;
  }
 
- videos=data||[];
+ videos = data || [];
  renderVideos();
 }
 
+/* VIDEO CARD */
+function createVideoCard(video){
+ const card = document.createElement("article");
+ card.className = "video-card";
+
+ const thumbnail = document.createElement("div");
+ thumbnail.className = "thumbnail";
+
+ if(video.thumbnail_url){
+  const img = document.createElement("img");
+  img.src = video.thumbnail_url;
+  img.alt = (video.title || "Video") + " thumbnail";
+  img.loading = "lazy";
+  img.onerror = ()=>{img.style.display="none";};
+  thumbnail.appendChild(img);
+ }else{
+  const play = document.createElement("div");
+  play.className = "play-icon";
+  play.textContent = "▶";
+  thumbnail.appendChild(play);
+ }
+
+ const tag = document.createElement("span");
+ tag.className = "video-tag";
+ tag.textContent = "FREE";
+ thumbnail.appendChild(tag);
+
+ const details = document.createElement("div");
+ details.className = "video-details";
+
+ const title = document.createElement("h3");
+ title.textContent = video.title || "Untitled video";
+
+ const description = document.createElement("p");
+ description.textContent = video.description || video.category || "Video";
+
+ details.append(title,description);
+ card.append(thumbnail,details);
+
+ card.addEventListener("click",()=>openPlayer(video));
+
+ return card;
+}
+
+/* CATEGORY AND SEARCH FILTERS */
 function renderVideos(){
- const grid=document.getElementById("videoGrid");
+ const grid = byId("videoGrid");
  grid.replaceChildren();
 
- const query=document.getElementById("searchInput").value.toLowerCase().trim();
+ const query = byId("searchInput").value.toLowerCase().trim();
 
- const filtered=videos.filter(v=>{
-  const categoryMatch=activeCategory==="all"||
-   (v.category||"").toLowerCase()===activeCategory.toLowerCase();
-  const searchMatch=((v.title||"")+" "+(v.description||"")).toLowerCase().includes(query);
-  return categoryMatch&&searchMatch;
- });
+ const filtered = videos.filter(video=>{
+  const category = (video.category || "").toLowerCase();
+  const access = (video.access_level || "").toLowerCase();
 
- filtered.forEach(v=>{
-  const card=document.createElement("article");
-  card.className="card";
+  let categoryMatch = activeCategory === "all";
 
-  const thumb=document.createElement("div");
-  thumb.className="thumb";
-
-  const tag=document.createElement("span");
-  tag.className="tag";
-  tag.textContent="FREE VIDEO";
-
-  if(v.thumbnail_url){
-   const image=document.createElement("img");
-   image.src=v.thumbnail_url;
-   image.alt=(v.title||"Video")+" thumbnail";
-   image.loading="lazy";
-   thumb.append(image);
-  }else{
-   const play=document.createElement("div");
-   play.className="play";
-   play.textContent="▶";
-   thumb.append(play);
+  if(activeCategory === "premium"){
+   categoryMatch = access === "premium";
+  }else if(activeCategory !== "all"){
+   categoryMatch =
+    category === activeCategory.toLowerCase();
   }
-  thumb.append(tag);
 
-  const info=document.createElement("div");
-  info.className="video-info";
+  const searchText =
+   ((video.title || "") + " " + (video.description || "") + " " + category)
+    .toLowerCase();
 
-  const title=document.createElement("h3");
-  title.textContent=v.title||"Untitled video";
-
-  const description=document.createElement("p");
-  description.textContent=v.description||"desiViral video";
-
-  info.append(title,description);
-  card.append(thumb,info);
-  card.addEventListener("click",()=>openPlayer(v));
-  grid.append(card);
+  return categoryMatch && searchText.includes(query);
  });
 
- document.getElementById("videoCount").textContent=filtered.length+" videos";
- document.getElementById("empty").style.display=filtered.length?"none":"block";
+ filtered.forEach(video=>{
+  grid.appendChild(createVideoCard(video));
+ });
+
+ byId("videoCount").textContent = filtered.length + " videos";
+ byId("empty").classList.toggle("hidden",filtered.length > 0);
 }
 
 function filterVideos(category,button){
- activeCategory=category;
- document.querySelectorAll(".category").forEach(b=>b.classList.remove("active"));
+ activeCategory = category;
+
+ document.querySelectorAll(".category").forEach(item=>{
+  item.classList.remove("active");
+ });
+
  button.classList.add("active");
  renderVideos();
 }
 
-document.getElementById("searchInput").addEventListener("input",renderVideos);
+byId("searchInput").addEventListener("input",renderVideos);
 
-function makeVideoCard(video){
- const card=document.createElement("article");
- card.className="card";
-
- const thumb=document.createElement("div");
- thumb.className="thumb";
-
- if(video.thumbnail_url){
-  const image=document.createElement("img");
-  image.src=video.thumbnail_url;
-  image.alt=(video.title||"Video")+" thumbnail";
-  image.loading="lazy";
-  thumb.append(image);
- }else{
-  const play=document.createElement("div");
-  play.className="play";
-  play.textContent="▶";
-  thumb.append(play);
- }
-
- const info=document.createElement("div");
- info.className="video-info";
-
- const title=document.createElement("h3");
- title.textContent=video.title||"Untitled video";
-
- const description=document.createElement("p");
- description.textContent=video.description||"desiViral video";
-
- info.append(title,description);
- card.append(thumb,info);
- card.addEventListener("click",()=>openPlayer(video));
- return card;
+/* SHAREABLE VIDEO LINKS */
+function makeVideoUrl(video){
+ const url = new URL(window.location.href);
+ url.searchParams.set("video",video.id);
+ url.hash = "watchSection";
+ return url.toString();
 }
 
-function renderRecommendations(currentVideo){
- const list=document.getElementById("recommendList");
- const related=document.getElementById("relatedGrid");
+async function copyText(text){
+ try{
+  await navigator.clipboard.writeText(text);
+  return true;
+ }catch(error){
+  return false;
+ }
+}
 
- list.replaceChildren();
- related.replaceChildren();
+async function copyCurrentVideoLink(){
+ if(!currentVideo) return;
 
- const others=videos.filter(v=>v.id!==currentVideo.id);
- const recommended=others.slice(0,6);
+ const success = await copyText(makeVideoUrl(currentVideo));
 
- if(!recommended.length){
-  const msg=document.createElement("p");
-  msg.className="muted";
-  msg.textContent="More videos will appear here as they are added.";
-  list.append(msg);
- }else{
-  recommended.forEach(v=>{
-   const item=document.createElement("button");
-   item.type="button";
-   item.className="recommend-item";
+ byId("shareStatus").textContent = success
+  ? "Video link copied."
+  : "Copy this link: " + makeVideoUrl(currentVideo);
+}
 
-   const thumb=document.createElement("span");
-   thumb.className="recommend-thumb";
-   if(v.thumbnail_url){
-    const image=document.createElement("img");
-    image.src=v.thumbnail_url;
-    image.alt=(v.title||"Video")+" thumbnail";
-    image.loading="lazy";
-    thumb.append(image);
-   }else{
-    thumb.textContent="▶";
+async function shareCurrentVideo(){
+ if(!currentVideo) return;
+
+ const url = makeVideoUrl(currentVideo);
+ const shareData = {
+  title: currentVideo.title || "DesiViralVideos",
+  text: "Watch this video on DesiViralVideos",
+  url
+ };
+
+ if(navigator.share){
+  try{
+   await navigator.share(shareData);
+  }catch(error){
+   if(error.name !== "AbortError"){
+    byId("shareStatus").textContent = "Sharing was not available. Copy the link instead.";
    }
-
-   const copy=document.createElement("span");
-   copy.className="recommend-copy";
-
-   const title=document.createElement("strong");
-   title.textContent=v.title||"Untitled video";
-
-   const meta=document.createElement("span");
-   meta.textContent=(v.category||"Adult Videos")+" · Free";
-
-   copy.append(title,meta);
-   item.append(thumb,copy);
-   item.addEventListener("click",()=>openPlayer(v));
-   list.append(item);
-  });
- }
-
- const more=others.slice(6,10);
- (more.length?more:others.slice(0,4)).forEach(v=>{
-  related.append(makeVideoCard(v));
- });
-
- if(!related.children.length){
-  const msg=document.createElement("p");
-  msg.className="muted";
-  msg.textContent="You are all caught up. Check back for new videos.";
-  related.append(msg);
+  }
+ }else{
+  await copyCurrentVideoLink();
  }
 }
 
-function openPlayer(video,updateUrl=true){
- if(updateUrl){
-  const url=new URL(window.location.href);
-  url.searchParams.set("video",video.id);
-  history.pushState({videoId:video.id},"",url);
- }
+/* PLAYER AND RECOMMENDATIONS */
+function openPlayer(video,updateHistory=true){
+ if(!video || !video.video_url) return;
 
- const player=document.getElementById("player");
+ currentVideo = video;
+
+ const player = byId("player");
  player.pause();
- player.src=video.video_url||"";
+ player.src = video.video_url;
  player.load();
 
- document.getElementById("playerTitle").textContent=video.title||"Video";
- document.getElementById("playerDescription").textContent=video.description||"Enjoy this video on desiViralVideos.";
- document.getElementById("playerCategory").textContent=video.category||"Adult Videos";
+ byId("playerTitle").textContent = video.title || "Video";
+ byId("playerDescription").textContent =
+  video.description || "Enjoy this video on DesiViralVideos.";
+ byId("playerCategory").textContent = video.category || "Videos";
+ byId("shareStatus").textContent = "";
 
- document.getElementById("watchSection").classList.add("active");
+ byId("watchSection").classList.add("active");
+
+ if(updateHistory){
+  const url = new URL(window.location.href);
+  url.searchParams.set("video",video.id);
+  history.pushState({videoId:String(video.id)},"",url);
+ }
+
  renderRecommendations(video);
 
- document.getElementById("watchSection").scrollIntoView({
+ byId("watchSection").scrollIntoView({
   behavior:"smooth",
   block:"start"
  });
@@ -770,93 +1459,129 @@ function openPlayer(video,updateUrl=true){
  player.play().catch(()=>{});
 }
 
-function closePlayer(updateUrl=true){
- if(updateUrl){
-  const url=new URL(window.location.href);
-  url.searchParams.delete("video");
-  history.pushState({},"",url);
- }
-
- const player=document.getElementById("player");
+function closePlayer(updateHistory=true){
+ const player = byId("player");
  player.pause();
  player.removeAttribute("src");
  player.load();
 
- document.getElementById("watchSection").classList.remove("active");
+ byId("watchSection").classList.remove("active");
+ currentVideo = null;
 
- document.getElementById("videos").scrollIntoView({
+ if(updateHistory){
+  const url = new URL(window.location.href);
+  url.searchParams.delete("video");
+  history.pushState({},"",url);
+ }
+
+ byId("videos").scrollIntoView({
   behavior:"smooth",
   block:"start"
  });
 }
 
+function renderRecommendations(current){
+ const list = byId("recommendList");
+ const related = byId("relatedGrid");
+
+ list.replaceChildren();
+ related.replaceChildren();
+
+ const others = videos.filter(video=>String(video.id)!==String(current.id));
+ const recommended = others.slice(0,6);
+
+ if(!recommended.length){
+  const message = document.createElement("p");
+  message.className = "muted";
+  message.textContent = "More videos will appear here soon.";
+  list.appendChild(message);
+ }else{
+  recommended.forEach(video=>{
+   const item = document.createElement("button");
+   item.className = "recommend-item";
+   item.type = "button";
+
+   const thumb = document.createElement("span");
+   thumb.className = "recommend-thumb";
+
+   if(video.thumbnail_url){
+    const img = document.createElement("img");
+    img.src = video.thumbnail_url;
+    img.alt = video.title || "Video";
+    img.loading = "lazy";
+    thumb.appendChild(img);
+   }else{
+    thumb.textContent = "▶";
+   }
+
+   const copy = document.createElement("span");
+   copy.className = "recommend-copy";
+
+   const title = document.createElement("strong");
+   title.textContent = video.title || "Untitled video";
+
+   const meta = document.createElement("span");
+   meta.textContent = video.category || "Video";
+
+   copy.append(title,meta);
+   item.append(thumb,copy);
+   item.addEventListener("click",()=>openPlayer(video));
+   list.appendChild(item);
+  });
+ }
+
+ others.slice(0,4).forEach(video=>{
+  related.appendChild(createVideoCard(video));
+ });
+}
+
+/* OPEN A SHARED VIDEO URL */
+function openSharedVideo(){
+ const videoId = new URLSearchParams(window.location.search).get("video");
+
+ if(!videoId) return;
+
+ const video = videos.find(item=>String(item.id)===String(videoId));
+
+ if(video){
+  openPlayer(video,false);
+ }else{
+  byId("videoStatus").textContent =
+   "This video is unavailable or is not publicly accessible.";
+ }
+}
+
+window.addEventListener("popstate",()=>{
+ const videoId = new URLSearchParams(window.location.search).get("video");
+
+ if(videoId){
+  const video = videos.find(item=>String(item.id)===String(videoId));
+  if(video) openPlayer(video,false);
+ }else if(currentVideo){
+  closePlayer(false);
+ }
+});
+
 document.addEventListener("keydown",event=>{
- if(event.key==="Escape"&&document.getElementById("watchSection").classList.contains("active")){
+ if(event.key==="Escape" && currentVideo){
   closePlayer();
  }
 });
 
-function startWebsiteAfterAgeGate(){
- document.body.classList.remove("age-locked");
- document.getElementById("ageGate").style.display="none";
+/* INITIALIZATION */
+async function initializeWebsite(){
+ await checkSession();
 
- checkSession();
-
- loadVideos().then(()=>{
-  const sharedVideoId=new URLSearchParams(window.location.search).get("video");
-  if(sharedVideoId){
-   const sharedVideo=videos.find(v=>String(v.id)===sharedVideoId);
-   if(sharedVideo)openPlayer(sharedVideo,false);
-  }
+ db.auth.onAuthStateChange((_event,session)=>{
+  currentUser = session?.user || null;
+  updateAccountButton();
  });
+
+ await loadVideos();
+ openSharedVideo();
 }
 
-function confirmAdultEntry(){
- try{
-  sessionStorage.setItem("desiviral_age_confirmed","yes");
- }catch(e){}
- startWebsiteAfterAgeGate();
-}
-
-function rejectAdultEntry(){
- const title=document.getElementById("ageGateTitle");
- title.textContent="Access Restricted";
-
- const card=document.querySelector(".age-gate-card");
- const messages=card.querySelectorAll("p");
-
- if(messages[0]){
-  messages[0].textContent="You must be at least 18 years old to access this website.";
- }
- if(messages[1]){
-  messages[1].textContent="Please close this tab and do not continue.";
- }
-
- card.querySelector(".age-gate-actions").style.display="none";
-}
-
-(function initializeAgeGate(){
- let accepted=false;
-
- try{
-  accepted=sessionStorage.getItem("desiviral_age_confirmed")==="yes";
- }catch(e){}
-
- if(accepted){
-  startWebsiteAfterAgeGate();
- }
-})();
-
-window.addEventListener("popstate",()=>{
- const videoId=new URLSearchParams(window.location.search).get("video");
-
- if(videoId){
-  const video=videos.find(v=>String(v.id)===videoId);
-  if(video)openPlayer(video,false);
- }else{
-  closePlayer(false);
- }
-});
+initializeAgeGate();
 </script>
 
 </body>
