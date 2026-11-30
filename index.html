@@ -213,6 +213,16 @@ body.age-locked{overflow:hidden}
   <h2>Discover Videos</h2>
   <span class="muted" id="videoCount">Loading...</span>
  </div>
+
+ <!-- ExoClick 300x250 Banner Ad -->
+ <div class="exoclick-banner" style="width:100%;display:flex;justify-content:center;margin:25px auto;">
+  <div style="width:300px;min-height:250px;">
+   <script async type="application/javascript" src="https://a.magsrv.com/ad-provider.js"></script>
+   <ins class="eas6a97888e2" data-zoneid="6115532"></ins>
+   <script>(AdProvider = window.AdProvider || []).push({"serve": {}});</script>
+  </div>
+ </div>
+
  <div class="grid" id="videoGrid"></div>
  <div class="empty" id="empty">No videos found.</div>
 </section>
@@ -460,6 +470,7 @@ async function emailSignup(){
   setStatus("Please enter your email and password.");
   return;
  }
+
  if(password.length<6){
   setStatus("Password must contain at least 6 characters.");
   return;
