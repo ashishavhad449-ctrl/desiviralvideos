@@ -259,6 +259,9 @@ header{
 .feed-preview{position:relative;width:100%;aspect-ratio:16/9;background:#000;overflow:hidden}
 .feed-preview video{width:100%;height:100%;display:block;object-fit:contain;background:#000}
 .feed-preview .video-tag{z-index:2;pointer-events:none}
+.duration-badge{position:absolute;right:9px;bottom:9px;z-index:3;background:#050608df;color:#fff;padding:4px 7px;border-radius:5px;font-size:11px;font-weight:800;font-variant-numeric:tabular-nums;pointer-events:none}
+.video-stats{display:flex;gap:10px;align-items:center;margin-top:7px;color:var(--muted);font-size:11px}
+.video-stats span{white-space:nowrap}
 .feed-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:0 14px 14px}
 .feed-action{border:1px solid var(--border);background:#22242c;color:#ddd;border-radius:7px;padding:9px 12px;font-size:12px;font-weight:700}
 .feed-action:hover{border-color:#666}
@@ -802,6 +805,8 @@ body.age-locked{overflow:hidden}
    <div class="watch-meta">
     <span id="playerCategory">Category</span>
     <span>•</span>
+    <span id="playerViews">0 views</span>
+    <span>•</span>
     <span>DesiViralVideos</span>
    </div>
 
@@ -1266,6 +1271,39 @@ async function copyUPI(){
  }
 }
 
+/* DISPLAY HELPERS */
+function formatDuration(seconds){
+ if(!Number.isFinite(seconds)||seconds<0)return "";
+ const total=Math.floor(seconds),h=Math.floor(total/3600),m=Math.floor((total%3600)/60),s=total%60;
+ return h>0?`${h}:${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`:`${m}:${String(s).padStart(2,"0")}`;
+}
+function formatViews(value){
+ const n=Number(value)||0;
+ if(n>=1000000)return (n/1000000).toFixed(n>=10000000?0:1).replace(/\.0$/,'')+"M views";
+ if(n>=1000)return (n/1000).toFixed(n>=10000?0:1).replace(/\.0$/,'')+"K views";
+ return n+" views";
+}
+function sessionViewed(id){
+ try{return sessionStorage.getItem("desiviral_viewed_"+id)==="1";}catch(e){return false;}
+}
+function markSessionViewed(id){
+ try{sessionStorage.setItem("desiviral_viewed_"+id,"1");}catch(e){}
+}
+async function recordRealView(video){
+ if(!video?.id||sessionViewed(video.id))return;
+ markSessionViewed(video.id);
+ const {data,error}=await db.rpc("increment_video_view",{p_video_id:video.id});
+ if(error){
+  console.warn("View count could not be recorded. Apply the supplied SQL migration first.",error.message);
+  return;
+ }
+ video.views=(Number(video.views)||0)+1;
+ const label=byId("playerViews");
+ if(currentVideo&&String(currentVideo.id)===String(video.id)&&label)label.textContent=formatViews(video.views);
+ const card=document.querySelector(`[data-video-id="${CSS.escape(String(video.id))}"] .view-count`);
+ if(card)card.textContent=formatViews(video.views);
+}
+
 /* LOAD VIDEOS
    Public page displays published FREE videos.
    Premium membership validation needs a separate secure
@@ -1277,7 +1315,7 @@ async function loadVideos(){
 
  const {data,error} = await db
   .from("videos")
-  .select("id,title,description,category,video_url,thumbnail_url,access_level,created_at")
+  .select("id,title,description,category,video_url,thumbnail_url,access_level,created_at,views")
   .eq("is_published",true)
   .eq("access_level","free")
   .order("created_at",{ascending:false});
@@ -1354,15 +1392,21 @@ function createFeedCard(video){
  const preview=document.createElement("div");preview.className="feed-preview";
  const clip=document.createElement("video");
  clip.src=video.video_url||"";clip.muted=true;clip.defaultMuted=true;clip.loop=true;
- clip.playsInline=true;clip.preload="none";clip.setAttribute("playsinline","");
+ clip.playsInline=true;clip.preload="metadata";clip.setAttribute("playsinline","");
  clip.setAttribute("muted","");clip.setAttribute("aria-label",(video.title||"Video")+" preview");
  if(video.thumbnail_url)clip.poster=video.thumbnail_url;
  const tag=document.createElement("span");tag.className="video-tag";tag.textContent="18+";
- preview.append(clip,tag);
+ const duration=document.createElement("span");duration.className="duration-badge";duration.textContent="--:--";
+ clip.addEventListener("loadedmetadata",()=>{const label=formatDuration(clip.duration);if(label)duration.textContent=label;});
+ clip.addEventListener("error",()=>{duration.textContent="";});
+ preview.append(clip,tag,duration);
  const details=document.createElement("div");details.className="video-details";
  const title=document.createElement("h3");title.textContent=video.title||"Untitled video";
  const desc=document.createElement("p");desc.textContent=video.description||video.category||"Video";
- details.append(title,desc);
+ const stats=document.createElement("div");stats.className="video-stats";
+ const viewCount=document.createElement("span");viewCount.className="view-count";viewCount.textContent=formatViews(video.views);
+ stats.append(viewCount);details.append(title,desc,stats);
+ card.dataset.videoId=String(video.id);
  const actions=document.createElement("div");actions.className="feed-actions";
  const id=String(video.id);
  const likes=readFeedSet("desiviral_likes"),saved=readFeedSet("desiviral_saved");
@@ -1426,7 +1470,7 @@ function renderVideos(){
   return match&&text.includes(query);
  });
  filtered.forEach(video=>grid.appendChild(createFeedCard(video)));
- byId("videoCount").textContent=filtered.length+" videos";
+ byId("videoCount").textContent=filtered.length+" videos"+(activeCategory==="all"&&!query?" available":" shown");
  byId("empty").classList.toggle("hidden",filtered.length>0);
  setupFeedAutoplay();
 }
@@ -1510,6 +1554,7 @@ function openPlayer(video,updateHistory=true){
  byId("playerDescription").textContent =
   video.description || "Enjoy this video on DesiViralVideos.";
  byId("playerCategory").textContent = video.category || "Videos";
+ byId("playerViews").textContent = formatViews(video.views);
  byId("shareStatus").textContent = "";
 
  byId("watchSection").classList.add("active");
@@ -1638,6 +1683,11 @@ document.addEventListener("keydown",event=>{
  if(event.key==="Escape" && currentVideo){
   closePlayer();
  }
+});
+
+/* Count a real player start once per video per browser session. Preview autoplay is not counted. */
+byId("player").addEventListener("play",()=>{
+ if(currentVideo)recordRealView(currentVideo);
 });
 
 /* INITIALIZATION */
