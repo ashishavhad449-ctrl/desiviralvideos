@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090a0d">
+<meta name="theme-color" content="#080609">
 <meta name="description" content="DesiViralVideos — 18+ video platform for adults.">
-<title>DesiViralVideos | Premium Video Platform</title>
+<title>Desi Premium Videos | Premium 3D Experience</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -690,6 +690,65 @@ body.age-locked{overflow:hidden}
  .age-gate-card{padding:23px}
  .age-gate-actions{flex-direction:column}
 }
+
+/* REAL-TIME THREE.JS 3D HERO */
+:root{--bg:#080609;--panel:#120e13;--card:#171117;--red:#f3264e;--gold:#e9b94f;--text:#faf7f8;--muted:#b4a9af;--border:#382832}
+body{background:#080609;color:var(--text)}
+header{background:rgba(8,6,9,.94);border-bottom-color:#39262f}
+.premium-wordmark{display:flex;align-items:center;gap:7px;font-size:21px;letter-spacing:-.7px;white-space:nowrap}
+.premium-wordmark>span:not(.wordmark-icon){color:var(--gold)}
+.premium-wordmark small{align-self:flex-end;margin:0 0 1px -5px;font-size:7px;letter-spacing:3px;color:#cdbb9c}
+.wordmark-icon{display:grid;place-items:center;width:27px;height:27px;border-radius:8px;background:linear-gradient(145deg,#ff526c,#a90d30);color:white;font-size:12px;box-shadow:0 0 22px #f3264e55}
+.hero-3d{position:relative;isolation:isolate;overflow:hidden;min-height:490px;padding:76px 6.5%;background:radial-gradient(ellipse at 75% 45%,#3a101f 0%,#110a11 40%,#080609 76%);border-bottom:1px solid #4a2934}
+.hero-3d::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#080609 0%,rgba(8,6,9,.94) 34%,rgba(8,6,9,.28) 75%,rgba(8,6,9,.52) 100%)}
+#hero3dCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block;pointer-events:auto}
+.hero-vignette{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#080609 0%,transparent 53%),linear-gradient(0deg,#08060966,transparent 35%,#08060922)}
+.hero-content{position:relative;z-index:3;max-width:560px;pointer-events:none}
+.hero-content a,.hero-content button,.hero-content input{pointer-events:auto}
+.hero .eyebrow{display:flex;align-items:center;gap:10px;color:#e9c66f;font-size:10px;letter-spacing:3px;margin-bottom:18px}
+.eyebrow-rule{width:26px;height:2px;background:var(--red)}
+.hero h1{font-size:clamp(43px,6.4vw,76px);line-height:1.01;letter-spacing:-2.5px;text-shadow:0 8px 30px #000}
+.hero h1 span{color:#f1c66d;background:linear-gradient(100deg,#fff0c0,#d99b36 55%,#fff0c0);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{max-width:470px;color:#c7bbc2;font-size:14px;line-height:1.75;margin:18px 0 22px}
+.hero-cta-row{display:flex;gap:11px;flex-wrap:wrap;margin-bottom:16px}
+.hero-cta{border-radius:30px;padding:12px 21px;font-size:12px}
+.hero-cta-gold{background:#171016;border-color:#bd8c36;color:#f4d58b}
+.hero-search-wrap{display:flex;gap:8px;max-width:450px}
+.hero-search-wrap input{flex:1;min-width:0;padding:12px 15px;border-radius:25px;border:1px solid #49323c;background:#110d12;color:white;outline:none}
+.hero-search-wrap input:focus{border-color:#d5a34d}
+.hero-search-wrap button{border-radius:25px;padding:10px 17px}
+.hero-proof{display:flex;gap:20px;flex-wrap:wrap;margin-top:19px;color:#c5b9bf;font-size:10px}
+.hero-proof span{display:flex;align-items:center;gap:6px}
+.hero-proof b{color:var(--gold);font-size:13px}
+.hero-3d-label{position:absolute;z-index:2;right:8%;bottom:13%;display:flex;align-items:center;gap:10px;color:#e7c47c;letter-spacing:2px;font-size:9px;text-shadow:0 2px 12px #000}
+.hero-3d-label span{display:grid;place-items:center;width:42px;height:42px;border:1px solid #e9b94f99;border-radius:13px;background:linear-gradient(145deg,#f2d58a,#8e511c);color:#24100f;font-size:20px;font-weight:950;box-shadow:0 0 35px #e9b94f44;transform:rotate(-8deg)}
+.hero-age{position:absolute;right:3%;top:22px;z-index:4;border:1px solid #f3264e;border-radius:7px;padding:5px 9px;background:#13090e;color:white;font-size:19px;font-weight:900;text-align:center}
+.hero-age small{display:block;font-size:7px;letter-spacing:1px}
+.hero-scroll-cue{position:absolute;right:3%;bottom:18px;z-index:3;color:#a998a1;font-size:8px;letter-spacing:2px}
+.hero-scroll-cue span{color:var(--gold);font-size:15px;margin-left:8px}
+.section{background:#080609}
+.heading h2{font-size:22px}
+.category{background:linear-gradient(145deg,#1c141b,#100c11);border-color:#3b2932}
+.category.active,.category:hover{background:linear-gradient(110deg,#f3264e,#b90d34);border-color:#f3264e}
+.video-card,.feed-card{background:#151016;border-color:#392832}
+.video-card:hover{border-color:#aa773f;box-shadow:0 12px 30px #0008}
+.premium-section{background:radial-gradient(ellipse at 50% 0%,#391723,#0b080b 68%)}
+.premium-box{background:linear-gradient(145deg,#25131c,#100b10);border-color:#95652e;box-shadow:0 18px 55px #0007}
+.premium-label,.price{color:var(--gold)}
+footer{background:#070608}
+@media(max-width:700px){
+ .hero-3d{min-height:480px;padding:58px 22px 42px}
+ .hero-content{max-width:100%}
+ .hero h1{font-size:clamp(42px,11vw,59px);letter-spacing:-1.8px}
+ .hero p{font-size:13px;max-width:95%}
+ .hero-vignette{background:linear-gradient(90deg,#080609 0%,#080609d9 48%,#08060955 100%),linear-gradient(0deg,#08060999,transparent 45%)}
+ .hero-3d-label{right:7%;bottom:12%;opacity:.75}
+ .hero-proof{gap:11px;font-size:9px}
+ .hero-scroll-cue{display:none}
+ .premium-wordmark{font-size:17px}.wordmark-icon{width:24px;height:24px}
+}
+@media(prefers-reduced-motion:reduce){#hero3dCanvas{display:none}}
+
 </style>
 </head>
 
@@ -718,7 +777,7 @@ body.age-locked{overflow:hidden}
 </div>
 
 <header>
- <a class="logo" href="#home">desi<span>Viral</span></a>
+ <a class="logo premium-wordmark" href="#home"><span class="wordmark-icon">▶</span>Desi<span>Premium</span><small>VIDEOS</small></a>
 
  <nav class="nav" id="mainNav">
   <a href="#home">Home</a>
@@ -734,17 +793,28 @@ body.age-locked{overflow:hidden}
  </div>
 </header>
 
-<section class="hero" id="home">
- <canvas id="heroParticles" aria-hidden="true"></canvas>
+<section class="hero hero-3d" id="home">
+ <canvas id="hero3dCanvas" aria-hidden="true"></canvas>
+ <div class="hero-vignette" aria-hidden="true"></div>
  <div class="hero-content">
-  <div class="eyebrow">DESIVIRALVIDEOS • PREMIUM EXPERIENCE</div>
-  <h1>Discover More.<br><span>Experience Better.</span></h1>
-  <p>Explore videos, discover new content and enjoy a modern video experience. Adults only.</p>
-  <div class="search">
-   <input id="searchInput" type="search" placeholder="Search videos..." autocomplete="off">
+  <div class="eyebrow"><span class="eyebrow-rule"></span> DESI PREMIUM • EXCLUSIVE COLLECTION</div>
+  <h1>Experience<br><span>Beyond Ordinary.</span></h1>
+  <p>Discover a premium video experience with immersive visuals, curated collections and smooth streaming. Adults only — 18+.</p>
+  <div class="hero-cta-row">
+   <a class="btn btn-red hero-cta" href="#videos">▶ &nbsp; Explore Videos</a>
+   <a class="btn hero-cta hero-cta-gold" href="#premium">♛ &nbsp; Get Premium</a>
+  </div>
+  <div class="hero-search-wrap">
+   <input id="searchInput" type="search" placeholder="Search videos..." autocomplete="off" aria-label="Search videos">
    <button class="btn btn-red" onclick="renderVideos()">Search</button>
   </div>
+  <div class="hero-proof">
+   <span><b>4K</b> Ultra HD</span><span><b>✦</b> Premium</span><span><b>▶</b> Smooth playback</span>
+  </div>
  </div>
+ <div class="hero-3d-label" aria-hidden="true"><span>DP</span><small>DESI PREMIUM<br>EXPERIENCE</small></div>
+ <div class="hero-age">18+<small>ADULTS ONLY</small></div>
+ <div class="hero-scroll-cue" aria-hidden="true">SCROLL TO EXPLORE <span>↓</span></div>
 </section>
 
 <section class="section" id="categories">
@@ -1033,7 +1103,7 @@ body.age-locked{overflow:hidden}
 
 <footer>
  <div>
-  <div class="logo">desi<span>Viral</span></div>
+  <div class="logo premium-wordmark"><span class="wordmark-icon">▶</span>Desi<span>Premium</span><small>VIDEOS</small></div>
   <p style="margin-top:8px">Premium Video Experience.</p>
  </div>
 
@@ -1054,7 +1124,7 @@ body.age-locked{overflow:hidden}
  <div class="modal-box">
   <div class="modal-head">
    <div>
-    <div class="logo">desi<span>Viral</span></div>
+    <div class="logo premium-wordmark"><span class="wordmark-icon">▶</span>Desi<span>Premium</span><small>VIDEOS</small></div>
     <p class="muted" style="margin-top:7px">Login or create your account</p>
    </div>
    <button class="close" onclick="closeAuth()">×</button>
@@ -1791,6 +1861,129 @@ async function initializeWebsite(){
 }
 
 initializeAgeGate();
+</script>
+
+
+<!-- Three.js: actual WebGL 3D scene, not a flat CSS mockup -->
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+(function initRealThreeHero(){
+ const canvas=document.getElementById('hero3dCanvas');
+ const hero=document.getElementById('home');
+ if(!canvas||!hero||!window.THREE)return;
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const THREE=window.THREE;
+ let renderer,scene,camera,raf=0,visible=true;
+ try{
+  renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
+ }catch(e){canvas.style.display='none';return;}
+ renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.7));
+ renderer.setSize(hero.clientWidth,hero.clientHeight,false);
+ renderer.outputColorSpace=THREE.SRGBColorSpace;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;
+ renderer.toneMappingExposure=1.15;
+ scene=new THREE.Scene();
+ camera=new THREE.PerspectiveCamera(38,hero.clientWidth/hero.clientHeight,.1,100);
+ camera.position.set(0,.1,9.6);
+ scene.add(new THREE.AmbientLight(0xffffff,1.05));
+ const key=new THREE.PointLight(0xffd28a,85,24);key.position.set(3,3,5);scene.add(key);
+ const red=new THREE.PointLight(0xff1748,75,18);red.position.set(-4,-1,2);scene.add(red);
+ const gold=new THREE.PointLight(0xffb94d,45,18);gold.position.set(1,-3,-1);scene.add(gold);
+ const sculpture=new THREE.Group();sculpture.position.set(2.35,.05,0);scene.add(sculpture);
+ const goldMat=new THREE.MeshPhysicalMaterial({color:0xc78a35,metalness:.88,roughness:.2,clearcoat:.8,clearcoatRoughness:.14});
+ const roseMat=new THREE.MeshPhysicalMaterial({color:0x74152d,metalness:.72,roughness:.24,clearcoat:.9});
+ const darkMat=new THREE.MeshStandardMaterial({color:0x160d15,metalness:.75,roughness:.3});
+ // Interlocking 3D orbital rings.
+ for(let i=0;i<3;i++){
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(2.05-i*.22,.025,12,180),i===1?roseMat:goldMat);
+  ring.rotation.set(.65+i*.48,.3+i*.5,.2+i*.6);
+  sculpture.add(ring);
+ }
+ // Central faceted 3D jewel.
+ const jewel=new THREE.Mesh(new THREE.IcosahedronGeometry(.93,2),new THREE.MeshPhysicalMaterial({
+  color:0x6e122b,metalness:.55,roughness:.16,transmission:.12,thickness:.8,clearcoat:1,emissive:0x25030d,emissiveIntensity:.5
+ }));
+ sculpture.add(jewel);
+ const inner=new THREE.Mesh(new THREE.IcosahedronGeometry(.47,1),goldMat);
+ sculpture.add(inner);
+ // Floating bevelled logo plate.
+ const plate=new THREE.Mesh(new THREE.BoxGeometry(1.35,.66,.12,2,2,1),darkMat);
+ plate.position.set(0,0,1.05);sculpture.add(plate);
+ const plateEdge=new THREE.LineSegments(new THREE.EdgesGeometry(plate.geometry),new THREE.LineBasicMaterial({color:0xf3c56d}));
+ plate.add(plateEdge);
+ // Small glowing particles in a 3D volume.
+ const count=250,positions=new Float32Array(count*3),speeds=[];
+ for(let i=0;i<count;i++){
+  positions[i*3]=(Math.random()-.5)*8;
+  positions[i*3+1]=(Math.random()-.5)*5;
+  positions[i*3+2]=(Math.random()-.5)*4;
+  speeds.push(.001+Math.random()*.006);
+ }
+ const particleGeo=new THREE.BufferGeometry();
+ particleGeo.setAttribute('position',new THREE.BufferAttribute(positions,3));
+ const particleMat=new THREE.PointsMaterial({color:0xf3bd64,size:.025,transparent:true,opacity:.8,blending:THREE.AdditiveBlending,depthWrite:false});
+ const particles=new THREE.Points(particleGeo,particleMat);particles.position.x=1.8;scene.add(particles);
+ // A soft halo behind the 3D sculpture.
+ const halo=new THREE.Mesh(new THREE.TorusGeometry(2.55,.009,8,180),new THREE.MeshBasicMaterial({color:0x9f1d3c,transparent:true,opacity:.65}));
+ halo.position.set(2.35,0,-1.2);halo.rotation.x=.9;scene.add(halo);
+ const pointer={x:0,y:0,tx:0,ty:0};
+ hero.addEventListener('pointermove',e=>{
+  const r=hero.getBoundingClientRect();
+  pointer.tx=((e.clientX-r.left)/r.width-.5)*.55;
+  pointer.ty=((e.clientY-r.top)/r.height-.5)*.35;
+ },{passive:true});
+ hero.addEventListener('pointerleave',()=>{pointer.tx=0;pointer.ty=0;},{passive:true});
+ function resize(){
+  const w=hero.clientWidth,h=hero.clientHeight;
+  renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
+  if(w<650){camera.position.set(.15,.1,11.8);sculpture.position.set(1.45,.05,0);sculpture.scale.setScalar(.78);}
+  else{camera.position.set(0,.1,9.6);sculpture.position.set(2.35,.05,0);sculpture.scale.setScalar(1);}
+ }
+ function render(){
+  raf=0;if(!visible)return;
+  const t=performance.now()*.00035;
+  sculpture.rotation.y=t*.9+pointer.x;
+  sculpture.rotation.x=Math.sin(t*.7)*.12+pointer.y;
+  jewel.rotation.x=t*1.4;jewel.rotation.y=-t*1.1;
+  inner.rotation.x=-t*1.8;inner.rotation.y=t*1.3;
+  halo.rotation.z=t*.4;
+  particles.rotation.y=t*.22;
+  pointer.x+=(pointer.tx-pointer.x)*.035;
+  pointer.y+=(pointer.ty-pointer.y)*.035;
+  renderer.render(scene,camera);
+  raf=requestAnimationFrame(render);
+ }
+ function start(){if(visible&&!raf)raf=requestAnimationFrame(render);}
+ function stop(){if(raf){cancelAnimationFrame(raf);raf=0;}}
+ if('IntersectionObserver'in window){
+  const io=new IntersectionObserver(entries=>{
+   visible=entries[0].isIntersecting;
+   if(visible)start();else stop();
+  },{threshold:.01});io.observe(hero);
+ }else start();
+ window.addEventListener('resize',resize,{passive:true});
+ resize();start();
+})();
+</script>
+
+
+<script>
+(function addCardDepth(){
+ const finePointer=window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+ if(!finePointer)return;
+ document.addEventListener('pointermove',e=>{
+  const card=e.target.closest('.video-card');
+  if(!card)return;
+  const r=card.getBoundingClientRect();
+  const x=(e.clientX-r.left)/r.width-.5;
+  const y=(e.clientY-r.top)/r.height-.5;
+  card.style.transform=`perspective(850px) rotateY(${x*4}deg) rotateX(${-y*3}deg) translateY(-3px)`;
+ });
+ document.addEventListener('pointerout',e=>{
+  const card=e.target.closest('.video-card');
+  if(card&&!card.contains(e.relatedTarget))card.style.transform='';
+ });
+})();
 </script>
 
 </body>
