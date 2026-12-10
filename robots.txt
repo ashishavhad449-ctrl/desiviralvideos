@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://desiprimiumvideos.vercel.app/sitemap.xml
