@@ -426,7 +426,8 @@ body.watch-page .related-section{margin-top:26px}
  display:grid;
  place-items:center;
 }
-.recommend-thumb img{width:100%;height:100%;object-fit:cover}
+.recommend-thumb img,.recommend-thumb video{width:100%;height:100%;object-fit:cover;display:block}
+.recommend-thumb video{background:#000}
 .recommend-copy strong{
  display:-webkit-box;
  -webkit-line-clamp:2;
@@ -1716,6 +1717,38 @@ function closePlayer(updateHistory=true){
  setupFeedAutoplay();
 }
 
+let recommendationPreviewObserver=null;
+const recommendationPreviewTimers=new WeakMap();
+function setupRecommendationPreviews(){
+ if(recommendationPreviewObserver)recommendationPreviewObserver.disconnect();
+ const clips=[...document.querySelectorAll("#recommendList .recommend-thumb video")];
+ if(!clips.length)return;
+ if(!("IntersectionObserver" in window)){clips.forEach(v=>v.pause());return;}
+ recommendationPreviewObserver=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   const clip=entry.target;
+   if(entry.isIntersecting&&entry.intersectionRatio>=0.6){
+    const oldTimer=recommendationPreviewTimers.get(clip);if(oldTimer)clearTimeout(oldTimer);
+    clip.muted=true;clip.defaultMuted=true;
+    if(clip.readyState<2)clip.load();
+    try{clip.currentTime=0;}catch(e){}
+    clip.play().then(()=>{
+     const timer=setTimeout(()=>{
+      clip.pause();
+      /* Hold on the opening frame rather than showing a blank reset frame. */
+      try{clip.currentTime=0.08;}catch(e){}
+      recommendationPreviewTimers.delete(clip);
+     },4000);
+     recommendationPreviewTimers.set(clip,timer);
+    }).catch(()=>{});
+   }else{
+    const timer=recommendationPreviewTimers.get(clip);if(timer)clearTimeout(timer);
+    recommendationPreviewTimers.delete(clip);clip.pause();try{clip.currentTime=0;}catch(e){}
+   }
+  });
+ },{threshold:[0,0.6,0.85]});
+ clips.forEach(v=>recommendationPreviewObserver.observe(v));
+}
 function renderRecommendations(current){
  const list = byId("recommendList");
  const related = byId("relatedGrid");
@@ -1740,15 +1773,15 @@ function renderRecommendations(current){
    const thumb = document.createElement("span");
    thumb.className = "recommend-thumb";
 
-   if(video.thumbnail_url){
-    const img = document.createElement("img");
-    img.src = video.thumbnail_url;
-    img.alt = video.title || "Video";
-    img.loading = "lazy";
-    thumb.appendChild(img);
-   }else{
-    thumb.textContent = "▶";
-   }
+   const previewClip=document.createElement("video");
+   previewClip.src=video.video_url||"";
+   previewClip.muted=true;previewClip.defaultMuted=true;previewClip.playsInline=true;
+   previewClip.preload="auto";previewClip.loop=false;
+   previewClip.setAttribute("muted","");previewClip.setAttribute("playsinline","");
+   previewClip.setAttribute("aria-label",(video.title||"Video")+" 4-second preview");
+   /* Recommendations use the actual video starter, not static thumbnail images. */
+   previewClip.removeAttribute("poster");
+   if(!video.video_url){thumb.textContent="▶";}else thumb.appendChild(previewClip);
 
    const copy = document.createElement("span");
    copy.className = "recommend-copy";
@@ -1764,6 +1797,7 @@ function renderRecommendations(current){
    item.addEventListener("click",()=>openPlayer(video));
    list.appendChild(item);
   });
+  setupRecommendationPreviews();
  }
 
  others.slice(0,4).forEach(video=>{
