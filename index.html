@@ -296,6 +296,38 @@ header{
  max-width:100%;
 }
 
+/* DEDICATED WATCH PAGE — one video per URL, recommendations on every watch page */
+body.watch-page #home,
+body.watch-page #categories,
+body.watch-page #videos,
+body.watch-page #premium,
+body.watch-page #about,
+body.watch-page #about-us,
+body.watch-page #privacy,
+body.watch-page #terms,
+body.watch-page #refund,
+body.watch-page #delivery,
+body.watch-page #contact,
+body.watch-page footer{
+ display:none !important;
+}
+body.watch-page .watch-section{
+ display:block !important;
+ width:min(1500px,94%);
+ min-height:calc(100vh - 100px);
+ margin:24px auto 50px;
+}
+body.watch-page .watch-section.active{display:block !important}
+body.watch-page .watch-topbar{margin-bottom:18px}
+body.watch-page .related-section{margin-top:26px}
+@media(max-width:800px){
+ body.watch-page .watch-layout{grid-template-columns:minmax(0,1fr)}
+ body.watch-page .watch-sidebar{position:static}
+ body.watch-page .recommend-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.watch-page .recommend-item{grid-template-columns:minmax(0,1fr);align-items:start}
+ body.watch-page .recommend-thumb{width:100%;aspect-ratio:16/9}
+}
+
 /* PLAYER */
 .watch-section{
  display:none;
@@ -1574,7 +1606,14 @@ byId("searchInput").addEventListener("input",renderVideos);
 function makeVideoUrl(video){
  const url = new URL(window.location.href);
  url.searchParams.set("video",video.id);
- url.hash = "watchSection";
+ url.hash = "";
+ return url.toString();
+}
+
+function makeListingUrl(){
+ const url = new URL(window.location.href);
+ url.searchParams.delete("video");
+ url.hash = "";
  return url.toString();
 }
 
@@ -1624,6 +1663,12 @@ async function shareCurrentVideo(){
 function openPlayer(video,updateHistory=true){
  if(!video || !video.video_url) return;
 
+ if(updateHistory){
+  window.location.assign(makeVideoUrl(video));
+  return;
+ }
+
+ document.body.classList.add("watch-page");
  pauseFeedAutoplay();
  currentVideo = video;
 
@@ -1641,12 +1686,6 @@ function openPlayer(video,updateHistory=true){
 
  byId("watchSection").classList.add("active");
 
- if(updateHistory){
-  const url = new URL(window.location.href);
-  url.searchParams.set("video",video.id);
-  history.pushState({videoId:String(video.id)},"",url);
- }
-
  renderRecommendations(video);
 
  byId("watchSection").scrollIntoView({
@@ -1658,6 +1697,10 @@ function openPlayer(video,updateHistory=true){
 }
 
 function closePlayer(updateHistory=true){
+ if(updateHistory){
+  window.location.assign(makeListingUrl());
+  return;
+ }
  const player = byId("player");
  player.pause();
  player.removeAttribute("src");
@@ -1665,12 +1708,6 @@ function closePlayer(updateHistory=true){
 
  byId("watchSection").classList.remove("active");
  currentVideo = null;
-
- if(updateHistory){
-  const url = new URL(window.location.href);
-  url.searchParams.delete("video");
-  history.pushState({},"",url);
- }
 
  byId("videos").scrollIntoView({
   behavior:"smooth",
@@ -1743,6 +1780,7 @@ function openSharedVideo(){
  const video = videos.find(item=>String(item.id)===String(videoId));
 
  if(video){
+  document.body.classList.add("watch-page");
   openPlayer(video,false);
  }else{
   byId("videoStatus").textContent =
@@ -1750,16 +1788,8 @@ function openSharedVideo(){
  }
 }
 
-window.addEventListener("popstate",()=>{
- const videoId = new URLSearchParams(window.location.search).get("video");
-
- if(videoId){
-  const video = videos.find(item=>String(item.id)===String(videoId));
-  if(video) openPlayer(video,false);
- }else if(currentVideo){
-  closePlayer(false);
- }
-});
+// Watch-page navigation uses normal page URLs; browser Back/Forward restores each page naturally.
+window.addEventListener("popstate",()=>{});
 
 document.addEventListener("keydown",event=>{
  if(event.key==="Escape" && currentVideo){
